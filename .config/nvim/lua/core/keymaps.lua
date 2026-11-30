@@ -1,3 +1,5 @@
+-- General keys. Keys that belong to a plugin live in that plugin's file.
+
 -- Leader key; must be set before plugins load
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -5,146 +7,93 @@ vim.g.maplocalleader = " "
 -- Nerd Font icons in plugins (needs a Nerd Font in the terminal)
 vim.g.have_nerd_font = true
 
--- Clear search highlight with <Esc>
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+local map = vim.keymap.set
 
--- Diagnostic keymaps
-vim.keymap.set(
+-- Desc for which-key and <leader>sk; silent so the command line stays quiet
+local function o(desc)
+	return { silent = true, desc = desc }
+end
+
+-- Search highlight off
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", o("Clear search highlight"))
+
+-- Diagnostics
+map(
 	"n",
 	"<leader>q",
 	vim.diagnostic.setloclist,
-	{ desc = "Open diagnostic [Q]uickfix list" }
+	o("Open diagnostic [Q]uickfix list")
+)
+map(
+	"n",
+	"<leader>d",
+	vim.diagnostic.open_float,
+	o("Open floating diagnostic message")
 )
 
 -- Leave terminal mode with <Esc><Esc> instead of <C-\><C-n>
 -- (some terminals and tmux swallow it)
-vim.keymap.set(
-	"t",
-	"<Esc><Esc>",
-	"<C-\\><C-n>",
-	{ desc = "Exit terminal mode" }
-)
+map("t", "<Esc><Esc>", "<C-\\><C-n>", o("Exit terminal mode"))
 
--- jk as esc in insert mode
-vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
+-- jk as Esc in insert mode
+map("i", "jk", "<Esc>", o("Leave insert mode"))
+
+-- Space only works as the leader
+map({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
 -- Move between windows with CTRL+<hjkl>
-vim.keymap.set(
-	"n",
-	"<C-h>",
-	"<C-w><C-h>",
-	{ desc = "Move focus to the left window" }
-)
-vim.keymap.set(
-	"n",
-	"<C-l>",
-	"<C-w><C-l>",
-	{ desc = "Move focus to the right window" }
-)
-vim.keymap.set(
-	"n",
-	"<C-j>",
-	"<C-w><C-j>",
-	{ desc = "Move focus to the lower window" }
-)
-vim.keymap.set(
-	"n",
-	"<C-k>",
-	"<C-w><C-k>",
-	{ desc = "Move focus to the upper window" }
-)
+map("n", "<C-h>", "<C-w><C-h>", o("Move focus to the left window"))
+map("n", "<C-l>", "<C-w><C-l>", o("Move focus to the right window"))
+map("n", "<C-j>", "<C-w><C-j>", o("Move focus to the lower window"))
+map("n", "<C-k>", "<C-w><C-k>", o("Move focus to the upper window"))
 
--- Disable the spacebar key's default behavior in Normal and Visual modes
-vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+-- Files
+map("n", "<C-s>", "<cmd>w<CR>", o("Save file"))
+map("n", "<leader>sn", "<cmd>noautocmd w<CR>", o("Save without formatting"))
+map("n", "<C-q>", "<cmd>q<CR>", o("Quit window"))
 
--- For conciseness
-local opts = { noremap = true, silent = true }
+-- Editing
+map("n", "x", '"_x', o("Delete character (keep register)"))
+map("v", "<", "<gv", o("Indent left, keep selection"))
+map("v", ">", ">gv", o("Indent right, keep selection"))
+map("v", "p", '"_dP', o("Paste, keep register"))
 
--- save file
-vim.keymap.set("n", "<C-s>", "<cmd> w <CR>", opts)
+-- Scroll and search keep the cursor centred
+map("n", "<C-d>", "<C-d>zz", o("Half page down, centred"))
+map("n", "<C-u>", "<C-u>zz", o("Half page up, centred"))
+map("n", "n", "nzzzv", o("Next match, centred"))
+map("n", "N", "Nzzzv", o("Previous match, centred"))
 
--- save file without auto-formatting
-vim.keymap.set("n", "<leader>sn", "<cmd>noautocmd w <CR>", opts)
-
--- quit file
-vim.keymap.set("n", "<C-q>", "<cmd> q <CR>", opts)
-
--- delete single character without copying into register
-vim.keymap.set("n", "x", '"_x', opts)
-
--- Vertical scroll and center
-vim.keymap.set("n", "<C-d>", "<C-d>zz", opts)
-vim.keymap.set("n", "<C-u>", "<C-u>zz", opts)
-
--- Find and center
-vim.keymap.set("n", "n", "nzzzv", opts)
-vim.keymap.set("n", "N", "Nzzzv", opts)
-
--- Resize with arrows
-vim.keymap.set("n", "<Up>", ":resize -2<CR>", opts)
-vim.keymap.set("n", "<Down>", ":resize +2<CR>", opts)
-vim.keymap.set("n", "<Left>", ":vertical resize -2<CR>", opts)
-vim.keymap.set("n", "<Right>", ":vertical resize +2<CR>", opts)
+-- Resize windows with the arrows
+map("n", "<Up>", "<cmd>resize -2<CR>", o("Window height -2"))
+map("n", "<Down>", "<cmd>resize +2<CR>", o("Window height +2"))
+map("n", "<Left>", "<cmd>vertical resize -2<CR>", o("Window width -2"))
+map("n", "<Right>", "<cmd>vertical resize +2<CR>", o("Window width +2"))
 
 -- Buffers
-vim.keymap.set("n", "<Tab>", ":bnext<CR>", opts)
-vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>", opts)
-vim.keymap.set("n", "<leader>x", ":bdelete!<CR>", opts) -- close buffer
-vim.keymap.set("n", "<leader>b", "<cmd> enew <CR>", opts) -- new buffer
+map("n", "<Tab>", "<cmd>bnext<CR>", o("Next buffer"))
+map("n", "<S-Tab>", "<cmd>bprevious<CR>", o("Previous buffer"))
+map("n", "<leader>x", "<cmd>bdelete!<CR>", o("Close buffer"))
+map("n", "<leader>b", "<cmd>enew<CR>", o("New buffer"))
 
--- Window management
-vim.keymap.set("n", "<leader>v", "<C-w>v", opts) -- split window vertically
-vim.keymap.set("n", "<leader>h", "<C-w>s", opts) -- split window horizontally
-vim.keymap.set("n", "<leader>se", "<C-w>=", opts) -- make split windows equal width & height
-vim.keymap.set("n", "<leader>xs", ":close<CR>", opts) -- close current split window
+-- Windows
+map("n", "<leader>v", "<C-w>v", o("Split window vertically"))
+map("n", "<leader>h", "<C-w>s", o("Split window horizontally"))
+map("n", "<leader>se", "<C-w>=", o("Make splits equal size"))
+map("n", "<leader>xs", "<cmd>close<CR>", o("Close split window"))
 
 -- Tabs
-vim.keymap.set("n", "<leader>to", ":tabnew<CR>", opts) -- open new tab
-vim.keymap.set("n", "<leader>tx", ":tabclose<CR>", opts) -- close current tab
-vim.keymap.set("n", "<leader>tn", ":tabn<CR>", opts) --  go to next tab
-vim.keymap.set("n", "<leader>tp", ":tabp<CR>", opts) --  go to previous tab
+map("n", "<leader>to", "<cmd>tabnew<CR>", o("[T]ab [o]pen"))
+map("n", "<leader>tx", "<cmd>tabclose<CR>", o("[T]ab close"))
+map("n", "<leader>tn", "<cmd>tabn<CR>", o("[T]ab [n]ext"))
+map("n", "<leader>tp", "<cmd>tabp<CR>", o("[T]ab [p]revious"))
 
 -- Toggle line wrapping
-vim.keymap.set("n", "<leader>lw", "<cmd>set wrap!<CR>", opts)
+map("n", "<leader>lw", "<cmd>set wrap!<CR>", o("Toggle line [w]rap"))
 
 -- Undo history as a tree (built-in since Neovim 0.12, loaded on first use);
 -- moving in the tree window shows that version of the file
-vim.keymap.set("n", "<leader>u", function()
+map("n", "<leader>u", function()
 	vim.cmd.packadd("nvim.undotree")
 	require("undotree").open()
-end, { desc = "[U]ndo tree" })
-
--- Stay in indent mode
-vim.keymap.set("v", "<", "<gv", opts)
-vim.keymap.set("v", ">", ">gv", opts)
-
--- Keep last yanked when pasting
-vim.keymap.set("v", "p", '"_dP', opts)
-
--- Diagnostic keymaps
-vim.keymap.set(
-	"n",
-	"<leader>d",
-	vim.diagnostic.open_float,
-	{ desc = "Open floating diagnostic message" }
-)
-
--- Obsidian: search by vault
-vim.keymap.set(
-	"n",
-	"<leader>so",
-	":Obsidian search<CR>",
-	{ desc = "[S]earch [O]bsidian" }
-)
-
--- Oil
--- Open parent directory in current window
-vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
-
--- Open parent directory in floating window
-vim.keymap.set(
-	"n",
-	"<space>-",
-	"<CMD>Oil --float<CR>",
-	{ desc = "Open parent directory in floating window" }
-)
+end, o("[U]ndo tree"))

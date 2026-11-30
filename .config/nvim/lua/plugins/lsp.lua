@@ -23,7 +23,7 @@ return {
 			-- Buffer-local keys and highlights, set when a server attaches
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup(
-					"kickstart-lsp-attach",
+					"lsp-attach",
 					{ clear = true }
 				),
 				callback = function(event)
@@ -81,7 +81,7 @@ return {
 						)
 					then
 						local highlight_augroup = vim.api.nvim_create_augroup(
-							"kickstart-lsp-highlight",
+							"lsp-highlight",
 							{ clear = false }
 						)
 						vim.api.nvim_create_autocmd(
@@ -102,13 +102,13 @@ return {
 						)
 						vim.api.nvim_create_autocmd("LspDetach", {
 							group = vim.api.nvim_create_augroup(
-								"kickstart-lsp-detach",
+								"lsp-detach",
 								{ clear = true }
 							),
 							callback = function(event2)
 								vim.lsp.buf.clear_references()
 								vim.api.nvim_clear_autocmds({
-									group = "kickstart-lsp-highlight",
+									group = "lsp-highlight",
 									buffer = event2.buf,
 								})
 							end,

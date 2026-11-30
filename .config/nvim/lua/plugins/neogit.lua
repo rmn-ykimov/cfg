@@ -45,12 +45,7 @@ return {
 			neogit.setup({})
 
 			local function map(lhs, fn, desc)
-				vim.keymap.set(
-					"n",
-					lhs,
-					fn,
-					{ silent = true, noremap = true, desc = desc }
-				)
+				vim.keymap.set("n", lhs, fn, { silent = true, desc = desc })
 			end
 
 			map("<leader>gs", function()

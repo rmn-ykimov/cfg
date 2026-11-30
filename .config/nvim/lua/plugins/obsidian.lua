@@ -8,6 +8,14 @@ return {
 	cond = function()
 		return vim.fn.isdirectory(vim.fn.expand("~/Zettel")) == 1
 	end,
+	-- only set where the plugin loads, so no error on machines without the vault
+	keys = {
+		{
+			"<leader>so",
+			"<cmd>Obsidian search<CR>",
+			desc = "[S]earch [O]bsidian",
+		},
+	},
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 	},
