@@ -1,12 +1,16 @@
 -- [[ Setting options ]]
 -- See `:help option-list`. One line per option; the value is the one in use.
 
+-- Nerd Font icons in plugins (needs a Nerd Font in the terminal)
+vim.g.have_nerd_font = true
+
 -- Line numbers
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.numberwidth = 4
 vim.o.signcolumn = "yes"
-vim.o.colorcolumn = "80" -- first column past the 79-column limit (PEP 8)
+-- marker in the first column past the code limit
+vim.o.colorcolumn = tostring(require("core.line_length").code + 1)
 vim.o.cursorline = false
 
 -- Mouse, status and tab lines

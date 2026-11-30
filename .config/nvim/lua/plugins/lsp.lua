@@ -152,7 +152,11 @@ return {
 					settings = {
 						nixd = {
 							formatting = {
-								command = { "nixfmt", "--width=79" },
+								command = {
+									"nixfmt",
+									"--width="
+										.. require("core.line_length").code,
+								},
 							},
 						},
 					},

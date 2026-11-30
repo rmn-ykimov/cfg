@@ -49,7 +49,7 @@ return {
 			{ "<leader>g", group = "[G]it" },
 			{ "<leader>r", group = "[R]ename" },
 			{ "<leader>s", group = "[S]earch" },
-			{ "<leader>w", group = "[W]orkspace" },
+			{ "<leader>w", group = "[W]indows and workspace" },
 			{ "<leader>t", group = "[T]abs and toggles" },
 			{ "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
 		},

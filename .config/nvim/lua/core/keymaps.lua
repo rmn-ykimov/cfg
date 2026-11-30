@@ -4,9 +4,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Nerd Font icons in plugins (needs a Nerd Font in the terminal)
-vim.g.have_nerd_font = true
-
 local map = vim.keymap.set
 
 -- Desc for which-key and <leader>sk; silent so the command line stays quiet
@@ -49,7 +46,7 @@ map("n", "<C-k>", "<C-w><C-k>", o("Move focus to the upper window"))
 
 -- Files
 map("n", "<C-s>", "<cmd>w<CR>", o("Save file"))
-map("n", "<leader>sn", "<cmd>noautocmd w<CR>", o("Save without formatting"))
+map("n", "<leader>W", "<cmd>noautocmd w<CR>", o("Save without formatting"))
 map("n", "<C-q>", "<cmd>q<CR>", o("Quit window"))
 
 -- Editing
@@ -74,11 +71,11 @@ map("n", "<Right>", "<cmd>vertical resize +2<CR>", o("Window width +2"))
 map("n", "<Tab>", "<cmd>bnext<CR>", o("Next buffer"))
 map("n", "<S-Tab>", "<cmd>bprevious<CR>", o("Previous buffer"))
 map("n", "<leader>x", "<cmd>bdelete!<CR>", o("Close buffer"))
-map("n", "<leader>b", "<cmd>enew<CR>", o("New buffer"))
+map("n", "<leader>bn", "<cmd>enew<CR>", o("[B]uffer [n]ew"))
 
 -- Windows
-map("n", "<leader>v", "<C-w>v", o("Split window vertically"))
-map("n", "<leader>h", "<C-w>s", o("Split window horizontally"))
+map("n", "<leader>wv", "<C-w>v", o("[W]indow split [v]ertically"))
+map("n", "<leader>wh", "<C-w>s", o("[W]indow split [h]orizontally"))
 map("n", "<leader>se", "<C-w>=", o("Make splits equal size"))
 map("n", "<leader>xs", "<cmd>close<CR>", o("Close split window"))
 
