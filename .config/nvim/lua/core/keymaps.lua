@@ -86,7 +86,7 @@ map("n", "<leader>tn", "<cmd>tabn<CR>", o("[T]ab [n]ext"))
 map("n", "<leader>tp", "<cmd>tabp<CR>", o("[T]ab [p]revious"))
 
 -- Toggle line wrapping
-map("n", "<leader>lw", "<cmd>set wrap!<CR>", o("Toggle line [w]rap"))
+map("n", "<leader>tw", "<cmd>set wrap!<CR>", o("[T]oggle line [w]rap"))
 
 -- Undo history as a tree (built-in since Neovim 0.12, loaded on first use);
 -- moving in the tree window shows that version of the file
