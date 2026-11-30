@@ -4,7 +4,7 @@
 -- (completion.accept.auto_brackets), so no completion hook is needed here.
 
 return {
-  "windwp/nvim-autopairs",
-  event = "InsertEnter",
-  opts = {},
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    opts = {},
 }

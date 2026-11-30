@@ -23,7 +23,7 @@ vim.o.termguicolors = true
 -- Sync clipboard between OS and Neovim.
 --  Scheduled after `UiEnter` because it can increase startup time.
 vim.schedule(function()
-  vim.o.clipboard = "unnamedplus"
+    vim.o.clipboard = "unnamedplus"
 end)
 
 -- Long lines: no wrapping; if wrap is turned on, break at words with indent
