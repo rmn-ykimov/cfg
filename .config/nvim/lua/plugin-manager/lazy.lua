@@ -1,7 +1,8 @@
--- [[ Install and configure lazy.nvim plugin manager ]]
---    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
+-- Plugin manager. Every file in lua/plugins/ returns one plugin spec (or a
+-- list of specs) and is picked up automatically: a new plugin = a new file.
+-- https://github.com/folke/lazy.nvim
 
--- Установка lazy.nvim, если его еще нет
+-- Install lazy.nvim on the first start
 local function ensure_lazy()
 	local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 	if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -21,38 +22,10 @@ local function ensure_lazy()
 	vim.opt.rtp:prepend(lazypath)
 end
 
--- Получение списка плагинов
-local function get_plugins()
-	return {
-		require("plugins.sleuth"),
-		require("plugins.which-key"),
-		require("plugins.telescope"),
-		require("plugins.lsp"),
-		require("plugins.conform"),
-		require("plugins.cmp"),
-		require("plugins.colorscheme"),
-		require("plugins.todo_comments"),
-		require("plugins.mini"),
-		require("plugins.treesitter"),
-		require("plugins.debug"),
-		require("plugins.indent_line"),
-		require("plugins.lint"),
-		require("plugins.autopairs"),
-		require("plugins.gitsigns"),
-		require("plugins.oil"),
-		require("plugins.obsidian"),
-		require("plugins.neogit"),
-		require("plugins.image_nvim"),
-		require("plugins.nvim_java"),
-	}
-end
-
--- Настройки UI для lazy.nvim
+-- `:Lazy` window icons: Nerd Font ones, or plain unicode without it
 local function get_lazy_options()
 	return {
 		ui = {
-			-- If you are using a Nerd Font: set icons to an empty table which will use the
-			-- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
 			icons = vim.g.have_nerd_font and {} or {
 				cmd = "⌘",
 				config = "🛠",
@@ -72,10 +45,9 @@ local function get_lazy_options()
 	}
 end
 
--- Инициализация lazy.nvim
 local function setup()
 	ensure_lazy()
-	require("lazy").setup(get_plugins(), get_lazy_options())
+	require("lazy").setup({ { import = "plugins" } }, get_lazy_options())
 end
 
 return { setup = setup }

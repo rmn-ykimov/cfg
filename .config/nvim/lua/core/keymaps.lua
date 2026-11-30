@@ -1,17 +1,11 @@
--- Set <space> as the leader key
--- See `:help mapleader`
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+-- Leader key; must be set before plugins load
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Set to true if you have a Nerd Font installed and selected in the terminal
+-- Nerd Font icons in plugins (needs a Nerd Font in the terminal)
 vim.g.have_nerd_font = true
 
--- [[ Basic Keymaps ]]
---  See `:help vim.keymap.set()`
-
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
+-- Clear search highlight with <Esc>
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 -- Diagnostic keymaps
@@ -22,12 +16,8 @@ vim.keymap.set(
 	{ desc = "Open diagnostic [Q]uickfix list" }
 )
 
--- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
--- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
--- is not what someone will guess without a bit more experience.
---
--- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
--- or just use <C-\><C-n> to exit terminal mode
+-- Leave terminal mode with <Esc><Esc> instead of <C-\><C-n>
+-- (some terminals and tmux swallow it)
 vim.keymap.set(
 	"t",
 	"<Esc><Esc>",
@@ -38,10 +28,7 @@ vim.keymap.set(
 -- jk as esc in insert mode
 vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
 
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
---
---  See `:help wincmd` for a list of all window commands
+-- Move between windows with CTRL+<hjkl>
 vim.keymap.set(
 	"n",
 	"<C-h>",

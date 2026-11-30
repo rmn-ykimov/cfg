@@ -1,16 +1,14 @@
+-- Pop-up with the keys that can follow the ones already pressed.
 -- https://github.com/folke/which-key.nvim
-return { -- Useful plugin to show you pending keybinds.
+return {
 	"folke/which-key.nvim",
-	event = "VimEnter", -- Sets the loading event to 'VimEnter'
+	event = "VimEnter",
 	opts = {
-		-- delay between pressing a key and opening which-key (milliseconds)
-		-- this setting is independent of vim.opt.timeoutlen
+		-- open at once (independent of 'timeoutlen')
 		delay = 0,
 		icons = {
-			-- set icon mappings to true if you have a Nerd Font
+			-- Nerd Font icons, or plain-text key names without one
 			mappings = vim.g.have_nerd_font,
-			-- If you are using a Nerd Font: set icons.keys to an empty table which will use the
-			-- default which-key.nvim defined Nerd Font icons, otherwise define a string table
 			keys = vim.g.have_nerd_font and {} or {
 				Up = "<Up> ",
 				Down = "<Down> ",
@@ -43,14 +41,16 @@ return { -- Useful plugin to show you pending keybinds.
 			},
 		},
 
-		-- Document existing key chains
+		-- Names for the <leader> groups shown in the pop-up. Each plugin keeps
+		-- its own keys in its own file; this only labels the groups.
 		spec = {
 			{ "<leader>c", group = "[C]ode", mode = { "n", "x" } },
 			{ "<leader>d", group = "[D]ocument" },
+			{ "<leader>g", group = "[G]it" },
 			{ "<leader>r", group = "[R]ename" },
 			{ "<leader>s", group = "[S]earch" },
 			{ "<leader>w", group = "[W]orkspace" },
-			{ "<leader>t", group = "[T]oggle" },
+			{ "<leader>t", group = "[T]abs and toggles" },
 			{ "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
 		},
 	},
