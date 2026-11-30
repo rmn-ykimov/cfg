@@ -23,9 +23,7 @@ with pkgs;
   inetutils
 
   # Shell and Terminal
-  ## Shell
-  zsh
-  starship
+  # (zsh, starship, zoxide and broot come from nix/shared/programs/)
 
   ## Terminal Multiplexer
   tmux
@@ -37,13 +35,12 @@ with pkgs;
   #nushell
 
   #gopass
-  zoxide
-  broot
 
   ffmpeg
   postgresql
   docker-compose
-  # djvu2pdf was removed from nixpkgs (unmaintained); ddjvu -format=pdf does the same
+  # djvu2pdf was removed from nixpkgs (unmaintained); `ddjvu -format=pdf`
+  # does the same
   djvulibre
   #blender
 

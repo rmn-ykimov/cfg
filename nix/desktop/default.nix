@@ -45,17 +45,10 @@
   };
 
   users.users.${username} = {
-    isNormalUser = true;
     description = "Roman";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-    shell = pkgs.zsh;
+    extraGroups = [ "networkmanager" ];
   };
-  home-manager.users.${username} = import ./home.nix;
 
-  programs.zsh.enable = true;
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [

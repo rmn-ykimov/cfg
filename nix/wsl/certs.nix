@@ -12,7 +12,10 @@ let
         name = "extra-root-ca.pem";
       }
     else
-      throw "extra root CA not readable at ${extraCaFile}: rebuild with --impure, and put the PEM there (sudo) if it is missing";
+      throw (
+        "extra root CA not readable at ${extraCaFile}: rebuild with "
+        + "--impure, and put the PEM there (sudo) if it is missing"
+      );
 in
 {
   # System bundle: curl, git, Nix, Go.
@@ -21,7 +24,7 @@ in
   # nixpkgs JDKs build their own cacerts from pkgs.cacert, so the JDK from
   # shared/packages.nix gets the CA here.
   nixpkgs.overlays = [
-    (final: prev: {
+    (_: prev: {
       temurin-bin-25 = prev.temurin-bin-25.override {
         cacert = prev.cacert.override { extraCertificateFiles = [ extraCa ]; };
       };
@@ -40,5 +43,10 @@ in
     REQUESTS_CA_BUNDLE = bundle;
   };
   systemd.user.settings.Manager.DefaultEnvironment =
-    ''"SSL_CERT_FILE=${bundle}" "NODE_EXTRA_CA_CERTS=${bundle}" "REQUESTS_CA_BUNDLE=${bundle}"'';
+    builtins.concatStringsSep " "
+      [
+        ''"SSL_CERT_FILE=${bundle}"''
+        ''"NODE_EXTRA_CA_CERTS=${bundle}"''
+        ''"REQUESTS_CA_BUNDLE=${bundle}"''
+      ];
 }

@@ -32,24 +32,49 @@
       username = "roman";
       specialArgs = { inherit inputs self username; };
 
-      # Shared by every host: Nix settings and Home Manager wiring.
-      common = [
-        ./nix/shared/nix.nix
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "hm-backup";
-            extraSpecialArgs = specialArgs;
-          };
-        }
-      ];
+      # Modules of one host: `extra` first, then its folder nix/<name>/ with
+      # default.nix (the system) and home.nix (Home Manager, on top of
+      # nix/shared/home.nix).
+      host =
+        name: extra:
+        [
+          ./nix/shared/nix.nix
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "hm-backup";
+              extraSpecialArgs = specialArgs;
+              sharedModules = [ ./nix/shared/home.nix ];
+              users.${username} = import ./nix/${name}/home.nix;
+            };
+          }
+        ]
+        ++ extra
+        ++ [ ./nix/${name} ];
 
+      # NixOS hosts also share the user account with zsh as its shell.
       nixos =
-        modules:
+        name: extra:
         nixpkgs.lib.nixosSystem {
           inherit specialArgs;
-          modules = common ++ [ home-manager.nixosModules.home-manager ] ++ modules;
+          modules = host name (
+            [
+              home-manager.nixosModules.home-manager
+              (
+                { pkgs, ... }:
+                {
+                  programs.zsh.enable = true;
+                  users.users.${username} = {
+                    isNormalUser = true;
+                    extraGroups = [ "wheel" ];
+                    shell = pkgs.zsh;
+                  };
+                }
+              )
+            ]
+            ++ extra
+          );
         };
     in
     {
@@ -62,21 +87,17 @@
       );
 
       # sudo nixos-rebuild switch --impure --flake ~/cfg#wsl
-      nixosConfigurations.wsl = nixos [
-        nixos-wsl.nixosModules.wsl
-        ./nix/wsl/hosts/wsl.nix
-      ];
+      nixosConfigurations.wsl = nixos "wsl" [ nixos-wsl.nixosModules.wsl ];
 
       # sudo nixos-rebuild switch --flake ~/cfg#desktop
-      nixosConfigurations.desktop = nixos [ ./nix/nixos/configuration.nix ];
+      nixosConfigurations.desktop = nixos "desktop" [ ];
 
       # darwin-rebuild switch --flake ~/cfg#mac
       darwinConfigurations.mac = nix-darwin.lib.darwinSystem {
         inherit specialArgs;
-        modules = common ++ [
+        modules = host "mac" [
           home-manager.darwinModules.home-manager
           nix-homebrew.darwinModules.nix-homebrew
-          ./nix/darwin/default.nix
         ];
       };
     };

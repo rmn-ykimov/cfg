@@ -24,17 +24,10 @@
   networking.hostName = "nixos";
   time.timeZone = "Europe/Budapest";
 
-  users.users.${username} = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    shell = pkgs.zsh;
-    # Keeps user services (Hermes gateway, gbrain autopilot, Hindsight
-    # backup) running without an open WSL window.
-    linger = true;
-  };
-  home-manager.users.${username} = import ../home.nix;
+  # Keeps user services (Hermes gateway, gbrain autopilot, Hindsight
+  # backup) running without an open WSL window.
+  users.users.${username}.linger = true;
 
-  programs.zsh.enable = true;
   environment.pathsToLink = [ "/share/zsh" ];
   environment.shells = [ pkgs.zsh ];
 
@@ -47,7 +40,8 @@
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
 
-  # Local embeddings for gbrain; port 11435 is what ~/.gbrain/serve-mcp.sh uses.
+  # Local embeddings for gbrain; port 11435 is what ~/.gbrain/serve-mcp.sh
+  # uses.
   services.ollama = {
     enable = true;
     host = "127.0.0.1";
@@ -56,7 +50,8 @@
   };
 
   # JDK, Maven and Java tools come from shared/packages.nix. Selenium:
-  # WebDriverManager downloads chromedriver for this Chrome; it runs via nix-ld.
+  # WebDriverManager downloads chromedriver for this Chrome; it runs via
+  # nix-ld.
   environment.systemPackages = [ pkgs.google-chrome ];
   environment.variables.JAVA_HOME = "${pkgs.temurin-bin-25}";
 

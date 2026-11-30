@@ -1,5 +1,4 @@
 # Nix settings for every host (NixOS and nix-darwin share these options).
-{ ... }:
 {
   nix.settings = {
     experimental-features = [

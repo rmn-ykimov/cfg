@@ -1,4 +1,5 @@
-# Home Manager settings for every host; each host's home.nix adds its own.
+# Home Manager settings for every host (added by flake.nix); each host's
+# home.nix adds its own.
 {
   config,
   lib,
@@ -22,11 +23,15 @@
       "/home/${username}"
   );
   home.packages = import ./packages.nix { inherit pkgs; };
+  home.sessionVariables.EDITOR = "nvim";
+  # Tools installed outside Nix put their launchers here (Hermes CLI).
+  home.sessionPath = [ "$HOME/.local/bin" ];
 
   # ~/.config/nvim points at the live folder in the repo (expects it at ~/cfg),
   # so nvim config edits apply without a rebuild.
-  xdg.configFile."nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/cfg/.config/nvim";
+  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink (
+    config.home.homeDirectory + "/cfg/.config/nvim"
+  );
 
   # ruff (Python formatter and linter): 79 columns as in PEP 8 for files
   # outside a project; a project's own pyproject.toml or ruff.toml wins.

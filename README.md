@@ -6,25 +6,24 @@ desktop and NixOS-WSL, plus a Neovim configuration based on kickstart.nvim.
 ## Layout
 
 ```text
-flake.nix              inputs and the three hosts: wsl, desktop, mac
-flake.lock             one lock for all hosts
-.config/nvim/          Neovim config (lazy.nvim, one file per plugin in lua/plugins/)
+flake.nix            inputs and the three hosts: wsl, desktop, mac
+flake.lock           one lock for all hosts
+.config/nvim/        Neovim config (lazy.nvim, one file per plugin)
 nix/
   shared/
-    nix.nix            Nix settings for every host (flakes, store optimisation, gc)
-    home.nix           Home Manager base for every host: programs, packages
-    packages.nix       package list installed on every host
-    programs/          zsh, starship, broot, zoxide
-  darwin/              macOS (nix-darwin + Home Manager + nix-homebrew)
-    default.nix        host entry point
-    modules/system/    macOS defaults, nix-darwin settings, /Applications links
-    modules/packages/  macOS packages and Homebrew casks
-  nixos/               NixOS desktop (GNOME)
-  wsl/                 NixOS-WSL
-    hosts/wsl.nix      host settings, user, services
-    hosts/certs.nix    extra root CA for system, Node, Python and the JDK
-    hosts/nix-ld.nix   libraries for prebuilt Linux binaries
-    hosts/postgresql.nix
+    nix.nix          Nix settings for every host
+    home.nix         Home Manager base for every host
+    packages.nix     package list installed on every host
+    programs/        zsh, starship, broot, zoxide
+  <host>/            one folder per host, named like the flake output
+    default.nix      the system
+    home.nix         Home Manager additions for this host
+  wsl/               NixOS-WSL
+    certs.nix        extra root CA for system, Node, Python and the JDK
+    nix-ld.nix       libraries for prebuilt Linux binaries
+    postgresql.nix
+  desktop/           NixOS desktop (GNOME)
+  mac/               macOS (nix-darwin + nix-homebrew)
 ```
 
 ## Apply
