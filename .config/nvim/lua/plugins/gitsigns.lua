@@ -1,4 +1,4 @@
--- Adds git related signs to the gutter, as well as utilities for managing changes
+-- Git signs in the gutter and keys for working with hunks.
 -- https://github.com/lewis6991/gitsigns.nvim
 return {
 	{

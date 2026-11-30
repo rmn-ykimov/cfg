@@ -1,4 +1,4 @@
--- Autoformat
+-- Format on save and with <leader>f.
 -- https://github.com/stevearc/conform.nvim
 return {
 	"stevearc/conform.nvim",
@@ -20,9 +20,7 @@ return {
 	opts = {
 		notify_on_error = false,
 		format_on_save = function(bufnr)
-			-- Disable "format_on_save lsp_fallback" for languages that don't
-			-- have a well standardized coding style. You can add additional
-			-- languages here or re-enable it for the disabled ones.
+			-- no LSP formatting on save for C and C++: no agreed style there
 			local disable_filetypes = { c = true, cpp = true }
 			local lsp_format_opt
 			if disable_filetypes[vim.bo[bufnr].filetype] then
@@ -40,7 +38,8 @@ return {
 			-- ruff_fix: lint autofixes; ruff_format: the formatter (79 columns
 			-- from ~/.config/ruff/ruff.toml, a project's own config wins)
 			python = { "ruff_fix", "ruff_format" },
-			-- `swift format` from the Swift 6 toolchain (Xcode on the Mac); skipped where Swift is absent
+			-- `swift format` from the Swift 6 toolchain (Xcode on the Mac);
+			-- skipped where Swift is absent
 			swift = { "swift" },
 		},
 	},

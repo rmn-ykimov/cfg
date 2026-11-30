@@ -1,7 +1,7 @@
 require("core.autocommands")
 require("core.keymaps")
 require("core.options")
-require("plugin-manager.lazy").setup()
+require("plugin_manager.lazy").setup()
 -- warn at start when a configured tool has no program (:checkhealth tools)
 require("tools").warn_on_start()
 

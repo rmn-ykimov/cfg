@@ -41,7 +41,8 @@ vim.o.autoindent = true
 vim.o.smartindent = true
 vim.o.backspace = "indent,eol,start"
 
--- Search: case-insensitive unless \C or a capital letter; no highlight after search
+-- Search: case-insensitive unless \C or a capital letter; no highlight
+-- after search
 vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.hlsearch = false

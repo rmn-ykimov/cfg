@@ -1,4 +1,5 @@
--- Autocompletion: https://github.com/saghen/blink.cmp (docs: https://cmp.saghen.dev/)
+-- Autocompletion.
+-- https://github.com/saghen/blink.cmp (docs: https://cmp.saghen.dev/)
 return {
 	"saghen/blink.cmp",
 	-- v1 is the stable line; v2 is in development with breaking changes.

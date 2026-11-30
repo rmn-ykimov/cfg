@@ -1,5 +1,3 @@
--- debug.lua
---
 -- Debugger (nvim-dap) with its UI. The Java debug adapter and the launch
 -- configurations come from nvim-java (see nvim_java.lua).
 -- https://github.com/mfussenegger/nvim-dap
@@ -55,7 +53,8 @@ return {
 			end,
 			desc = "Debug: Set Breakpoint",
 		},
-		-- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
+		-- Reopen the debug UI after a session ends: the only way to read
+		-- the output of a session that died on an unhandled exception
 		{
 			"<F7>",
 			function()
