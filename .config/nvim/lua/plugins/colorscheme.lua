@@ -1,14 +1,23 @@
--- https://github.com/folke/tokyonight.nvim
+-- Colour schemes. The active one loads at start (lazy = false, high
+-- priority); the others stay installed and load on `:colorscheme <name>`.
 return {
-	"folke/tokyonight.nvim",
-	priority = 1000, -- Make sure to load this before all the other start plugins.
-	init = function()
-		-- Load the colorscheme here.
-		-- Like many other themes, this one has different styles, and you could load
-		-- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-		vim.cmd.colorscheme("tokyonight-night")
-
-		-- You can configure highlights by doing something like:
-		vim.cmd.hi("Comment gui=none")
-	end,
+	{
+		-- https://github.com/sainnhe/everforest
+		"sainnhe/everforest",
+		lazy = false,
+		priority = 1000, -- before every other start plugin
+		init = function()
+			-- plain (non-italic) comments, as with the previous scheme
+			vim.g.everforest_disable_italic_comment = 1
+		end,
+		config = function()
+			vim.cmd.colorscheme("everforest")
+		end,
+	},
+	{
+		-- https://github.com/folke/tokyonight.nvim
+		-- previous scheme: :colorscheme tokyonight-night
+		"folke/tokyonight.nvim",
+		lazy = true,
+	},
 }
