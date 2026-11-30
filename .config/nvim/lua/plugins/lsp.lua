@@ -184,6 +184,9 @@ return {
 				-- clangd = {},
 				-- gopls = {},
 				pyright = {},
+				-- Swift (also C/C++/Objective-C through its built-in clangd); starts only where
+				-- sourcekit-lsp is on PATH (Xcode on the Mac), elsewhere nvim skips it quietly
+				sourcekit = {},
 				-- XML: pom.xml, testng.xml (tags and validation from the file's XSD)
 				lemminx = {},
 				-- rust_analyzer = {},

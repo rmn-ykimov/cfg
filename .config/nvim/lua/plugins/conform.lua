@@ -35,6 +35,8 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			python = { "ruff" },
+			-- `swift format` from the Swift 6 toolchain (Xcode on the Mac); skipped where Swift is absent
+			swift = { "swift" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 		},
 	},

@@ -19,6 +19,7 @@ local parsers = {
   "query",
   "rust",
   "sql",
+  "swift",
   "toml",
   "vim",
   "vimdoc",
