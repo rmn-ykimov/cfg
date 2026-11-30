@@ -44,6 +44,8 @@
       #"jupyterlab"
       #"vlc"
       "godot-mono"
+      # needed by godot-mono; listed so the cleanup does not try to remove it
+      "dotnet-sdk"
       #"amneziavpn"
       #"darktable"
       #"gimp"
