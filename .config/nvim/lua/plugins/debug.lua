@@ -49,7 +49,9 @@ return {
 		{
 			"<leader>B",
 			function()
-				require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
+				require("dap").set_breakpoint(
+					vim.fn.input("Breakpoint condition: ")
+				)
 			end,
 			desc = "Debug: Set Breakpoint",
 		},
@@ -68,7 +70,11 @@ return {
 
 		-- Icons as plain characters that work in every terminal
 		dapui.setup({
-			icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
+			icons = {
+				expanded = "▾",
+				collapsed = "▸",
+				current_frame = "*",
+			},
 			controls = {
 				icons = {
 					pause = "⏸",

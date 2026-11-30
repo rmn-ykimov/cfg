@@ -15,7 +15,12 @@ vim.g.have_nerd_font = true
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
+vim.keymap.set(
+	"n",
+	"<leader>q",
+	vim.diagnostic.setloclist,
+	{ desc = "Open diagnostic [Q]uickfix list" }
+)
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -23,7 +28,12 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 --
 -- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
 -- or just use <C-\><C-n> to exit terminal mode
-vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set(
+	"t",
+	"<Esc><Esc>",
+	"<C-\\><C-n>",
+	{ desc = "Exit terminal mode" }
+)
 
 -- jk as esc in insert mode
 vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
@@ -32,10 +42,30 @@ vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
 --  Use CTRL+<hjkl> to switch between windows
 --
 --  See `:help wincmd` for a list of all window commands
-vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
-vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
-vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
-vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+vim.keymap.set(
+	"n",
+	"<C-h>",
+	"<C-w><C-h>",
+	{ desc = "Move focus to the left window" }
+)
+vim.keymap.set(
+	"n",
+	"<C-l>",
+	"<C-w><C-l>",
+	{ desc = "Move focus to the right window" }
+)
+vim.keymap.set(
+	"n",
+	"<C-j>",
+	"<C-w><C-j>",
+	{ desc = "Move focus to the lower window" }
+)
+vim.keymap.set(
+	"n",
+	"<C-k>",
+	"<C-w><C-k>",
+	{ desc = "Move focus to the upper window" }
+)
 
 -- Disable the spacebar key's default behavior in Normal and Visual modes
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
@@ -98,14 +128,29 @@ vim.keymap.set("v", ">", ">gv", opts)
 vim.keymap.set("v", "p", '"_dP', opts)
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
+vim.keymap.set(
+	"n",
+	"<leader>d",
+	vim.diagnostic.open_float,
+	{ desc = "Open floating diagnostic message" }
+)
 
 -- Obsidian: search by vault
-vim.keymap.set("n", "<leader>so", ":Obsidian search<CR>", { desc = "[S]earch [O]bsidian" })
+vim.keymap.set(
+	"n",
+	"<leader>so",
+	":Obsidian search<CR>",
+	{ desc = "[S]earch [O]bsidian" }
+)
 
 -- Oil
 -- Open parent directory in current window
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Open parent directory in floating window
-vim.keymap.set("n", "<space>-", "<CMD>Oil --float<CR>", { desc = "Open parent directory in floating window" })
+vim.keymap.set(
+	"n",
+	"<space>-",
+	"<CMD>Oil --float<CR>",
+	{ desc = "Open parent directory in floating window" }
+)

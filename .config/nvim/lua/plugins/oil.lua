@@ -17,7 +17,6 @@ return {
 					show_hidden = true,
 				},
 			})
-
 		end,
 	},
 }

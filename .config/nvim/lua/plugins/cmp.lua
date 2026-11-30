@@ -12,7 +12,10 @@ return {
 			version = "2.*",
 			build = (function()
 				-- Build Step is needed for regex support in snippets.
-				if vim.fn.has("win32") == 1 or vim.fn.executable("make") == 0 then
+				if
+					vim.fn.has("win32") == 1
+					or vim.fn.executable("make") == 0
+				then
 					return
 				end
 				return "make install_jsregexp"
@@ -49,7 +52,11 @@ return {
 			default = { "lazydev", "lsp", "path", "snippets" },
 			providers = {
 				-- Neovim Lua API completions in the nvim config, ranked first
-				lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
+				lazydev = {
+					name = "LazyDev",
+					module = "lazydev.integrations.blink",
+					score_offset = 100,
+				},
 			},
 		},
 

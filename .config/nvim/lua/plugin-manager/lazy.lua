@@ -43,7 +43,7 @@ local function get_plugins()
 		require("plugins.obsidian"),
 		require("plugins.neogit"),
 		require("plugins.image_nvim"),
-		require("plugins.nvim_java")
+		require("plugins.nvim_java"),
 	}
 end
 
