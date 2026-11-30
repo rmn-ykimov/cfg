@@ -2,6 +2,7 @@
 # home.nix adds its own.
 {
   config,
+  inputs,
   lib,
   pkgs,
   username,
@@ -9,6 +10,7 @@
 }:
 {
   imports = [
+    inputs.nix-index-database.homeModules.nix-index
     ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/broot.nix
@@ -39,5 +41,14 @@
     line-length = 79
   '';
 
-  programs.home-manager.enable = true;
+  programs = {
+    home-manager.enable = true;
+    fzf.enable = true;
+    # Per-folder environments from .envrc and flakes
+    direnv.enable = true;
+    direnv.nix-direnv.enable = true;
+    # `command-not-found` hints and `, program` to run a program once
+    nix-index.enable = true;
+    nix-index-database.comma.enable = true;
+  };
 }

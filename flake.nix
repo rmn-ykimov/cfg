@@ -11,11 +11,13 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
+    # Prebuilt nix-index database (command-not-found, comma)
+    nix-index-database.url = "github:Mic92/nix-index-database";
+    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+
     # WSL
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-    nix-index-database.url = "github:Mic92/nix-index-database";
-    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -53,7 +55,8 @@
         ++ extra
         ++ [ ./nix/${name} ];
 
-      # NixOS hosts also share the user account with zsh as its shell.
+      # NixOS hosts also share the host name (the flake output name) and
+      # the user account with zsh as its shell.
       nixos =
         name: extra:
         nixpkgs.lib.nixosSystem {
@@ -64,7 +67,11 @@
               (
                 { pkgs, ... }:
                 {
+                  networking.hostName = name;
                   programs.zsh.enable = true;
+                  # zsh completion for system packages; zsh as a login shell
+                  environment.pathsToLink = [ "/share/zsh" ];
+                  environment.shells = [ pkgs.zsh ];
                   users.users.${username} = {
                     isNormalUser = true;
                     extraGroups = [ "wheel" ];

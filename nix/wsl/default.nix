@@ -21,15 +21,11 @@
     wslConf.network.generateHosts = false;
   };
 
-  networking.hostName = "nixos";
   time.timeZone = "Europe/Budapest";
 
   # Keeps user services (Hermes gateway, gbrain autopilot, Hindsight
   # backup) running without an open WSL window.
   users.users.${username}.linger = true;
-
-  environment.pathsToLink = [ "/share/zsh" ];
-  environment.shells = [ pkgs.zsh ];
 
   # sudo asks for the password (set it from Windows:
   # wsl -d NixOS -u root passwd <user>). No trusted-users: that would give
