@@ -8,7 +8,7 @@ local map = vim.keymap.set
 
 -- Desc for which-key and <leader>sk; silent so the command line stays quiet
 local function o(desc)
-	return { silent = true, desc = desc }
+  return { silent = true, desc = desc }
 end
 
 -- Search highlight off
@@ -16,16 +16,16 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", o("Clear search highlight"))
 
 -- Diagnostics
 map(
-	"n",
-	"<leader>q",
-	vim.diagnostic.setloclist,
-	o("Open diagnostic [Q]uickfix list")
+  "n",
+  "<leader>q",
+  vim.diagnostic.setloclist,
+  o("Open diagnostic [Q]uickfix list")
 )
 map(
-	"n",
-	"<leader>d",
-	vim.diagnostic.open_float,
-	o("Open floating diagnostic message")
+  "n",
+  "<leader>d",
+  vim.diagnostic.open_float,
+  o("Open floating diagnostic message")
 )
 
 -- Leave terminal mode with <Esc><Esc> instead of <C-\><C-n>
@@ -91,6 +91,6 @@ map("n", "<leader>lw", "<cmd>set wrap!<CR>", o("Toggle line [w]rap"))
 -- Undo history as a tree (built-in since Neovim 0.12, loaded on first use);
 -- moving in the tree window shows that version of the file
 map("n", "<leader>u", function()
-	vim.cmd.packadd("nvim.undotree")
-	require("undotree").open()
+  vim.cmd.packadd("nvim.undotree")
+  require("undotree").open()
 end, o("[U]ndo tree"))

@@ -6,29 +6,29 @@
 -- (plain g, not <leader>g: the git keys start with <leader>)
 -- https://github.com/folke/flash.nvim
 return {
-	"folke/flash.nvim",
-	event = "VeryLazy",
-	opts = {
-		modes = {
-			char = { jump_labels = true },
-		},
-	},
-	keys = {
-		{
-			"gs",
-			mode = { "n", "x", "o" },
-			function()
-				require("flash").jump()
-			end,
-			desc = "Flash jump",
-		},
-		{
-			"gS",
-			mode = { "n", "x", "o" },
-			function()
-				require("flash").treesitter()
-			end,
-			desc = "Flash select syntax node",
-		},
-	},
+  "folke/flash.nvim",
+  event = "VeryLazy",
+  opts = {
+    modes = {
+      char = { jump_labels = true },
+    },
+  },
+  keys = {
+    {
+      "gs",
+      mode = { "n", "x", "o" },
+      function()
+        require("flash").jump()
+      end,
+      desc = "Flash jump",
+    },
+    {
+      "gS",
+      mode = { "n", "x", "o" },
+      function()
+        require("flash").treesitter()
+      end,
+      desc = "Flash select syntax node",
+    },
+  },
 }

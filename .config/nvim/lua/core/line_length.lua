@@ -3,8 +3,8 @@
 -- .stylua.toml (stylua), flake.nix (nixfmt for `nix fmt`) and
 -- nix/shared/home.nix (ruff).
 return {
-	code = 79, -- formatters on save, the marker sits in the next column
-	comment = 72, -- comments in code, wrapped while typing
-	text = 79, -- markdown and plain text, wrapped while typing
-	commit = 72, -- commit messages (git convention)
+  code = 79, -- formatters on save, the marker sits in the next column
+  comment = 72, -- comments in code, wrapped while typing
+  text = 79, -- markdown and plain text, wrapped while typing
+  commit = 72, -- commit messages (git convention)
 }

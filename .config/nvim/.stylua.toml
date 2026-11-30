@@ -1,2 +1,4 @@
-# stylua for the nvim config: 79 columns as in PEP 8
+# stylua for the nvim config: 79 columns as in PEP 8, 2 spaces
 column_width = 79
+indent_type = "Spaces"
+indent_width = 2
