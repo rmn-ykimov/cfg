@@ -6,7 +6,7 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.numberwidth = 4
 vim.o.signcolumn = "yes"
-vim.o.colorcolumn = "80"
+vim.o.colorcolumn = "80" -- first column past the 79-column limit (PEP 8)
 vim.o.cursorline = false
 
 -- Mouse, status and tab lines
@@ -73,5 +73,30 @@ vim.opt.shortmess:append("c") -- no ins-completion-menu messages
 -- Treat hyphenated-words as one word
 vim.opt.iskeyword:append("-")
 
--- Don't continue comments on <Enter>, o/O or auto-wrap
-vim.opt.formatoptions:remove({ "c", "r", "o" })
+-- Line length as in PEP 8. Code: up to 79 columns, wrapped by the formatters
+-- on save (stylua, nixfmt and ruff are set to 79; Java keeps the team's own
+-- formatter). Comments in code: wrapped at 72 while typing. Plain text:
+-- markdown and text wrap at 79 like code, so every line stays left of the
+-- marker in column 80; commit messages at 72 (git convention). Code itself
+-- is never wrapped while typing ("t" off), because a blind break can split
+-- a string or a Python expression. Runs after the filetype plugin, which
+-- sets its own 'formatoptions'.
+local text_width = { markdown = 79, text = 79, gitcommit = 72 }
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("line-length", { clear = true }),
+	callback = function(args)
+		vim.schedule(function()
+			if not vim.api.nvim_buf_is_valid(args.buf) then
+				return
+			end
+			local bo = vim.bo[args.buf]
+			local width = text_width[bo.filetype]
+			bo.textwidth = width or 72
+			local fo = bo.formatoptions:gsub("[ct]", "") .. "c"
+			if width then
+				fo = fo .. "t"
+			end
+			bo.formatoptions = fo
+		end)
+	end,
+})

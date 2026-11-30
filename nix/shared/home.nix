@@ -16,7 +16,10 @@
 
   home.username = username;
   home.homeDirectory = lib.mkForce (
-    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}"
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      "/Users/${username}"
+    else
+      "/home/${username}"
   );
   home.packages = import ./packages.nix { inherit pkgs; };
 
@@ -24,6 +27,12 @@
   # so nvim config edits apply without a rebuild.
   xdg.configFile."nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/cfg/.config/nvim";
+
+  # ruff (Python formatter and linter): 79 columns as in PEP 8 for files
+  # outside a project; a project's own pyproject.toml or ruff.toml wins.
+  xdg.configFile."ruff/ruff.toml".text = ''
+    line-length = 79
+  '';
 
   programs.home-manager.enable = true;
 }

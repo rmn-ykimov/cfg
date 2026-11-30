@@ -37,7 +37,9 @@ return {
 		end,
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = { "ruff" },
+			-- ruff_fix: lint autofixes; ruff_format: the formatter (79 columns
+			-- from ~/.config/ruff/ruff.toml, a project's own config wins)
+			python = { "ruff_fix", "ruff_format" },
 			-- `swift format` from the Swift 6 toolchain (Xcode on the Mac); skipped where Swift is absent
 			swift = { "swift" },
 			javascript = { "prettierd", "prettier", stop_after_first = true },

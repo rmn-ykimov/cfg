@@ -53,9 +53,12 @@
         };
     in
     {
-      # `nix fmt` formats every .nix file in the repo with nixfmt
+      # `nix fmt` formats every .nix file in the repo with nixfmt, 79 columns
       formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
-        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
+        system:
+        nixpkgs.legacyPackages.${system}.nixfmt-tree.override {
+          settings.formatter.nixfmt.options = [ "--width=79" ];
+        }
       );
 
       # sudo nixos-rebuild switch --impure --flake ~/cfg#wsl
