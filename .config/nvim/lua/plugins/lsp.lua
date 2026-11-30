@@ -1,22 +1,16 @@
 -- https://github.com/folke/lazydev.nvim
 -- https://github.com/neovim/nvim-lspconfig
--- https://github.com/Bilal2453/luvit-meta
 -- https://github.com/saghen/blink.cmp (completion capabilities)
 
 return {
 	{
 		-- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
 		-- used for completion, annotations and signatures of Neovim apis
+		-- (vim.uv types come with Neovim itself, so no extra library is needed)
 		"folke/lazydev.nvim",
 		ft = "lua",
-		opts = {
-			library = {
-				-- Load luvit types when the `vim.uv` word is found
-				{ path = "luvit-meta/library", words = { "vim%.uv" } },
-			},
-		},
+		opts = {},
 	},
-	{ "Bilal2453/luvit-meta", lazy = true },
 	{
 		-- Main LSP Configuration
 		"neovim/nvim-lspconfig",
