@@ -31,6 +31,33 @@ return {
         pcall(require("telescope").load_extension, "ui-select")
 
         local builtin = require("telescope.builtin")
+
+        -- Search the project of the current buffer (core/root.lua), as in
+        -- LazyVim; the capital-letter key searches Neovim's working
+        -- directory instead. The prompt title names the folder searched.
+        local function in_root(picker, title)
+            return function()
+                local root = require("core.root").get()
+                builtin[picker]({
+                    cwd = root,
+                    prompt_title = title .. " (" .. vim.fn.fnamemodify(
+                        root,
+                        ":~"
+                    ) .. ")",
+                })
+            end
+        end
+        local function in_cwd(picker, title)
+            return function()
+                builtin[picker]({
+                    prompt_title = title
+                        .. " (cwd "
+                        .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
+                        .. ")",
+                })
+            end
+        end
+
         vim.keymap.set(
             "n",
             "<leader>sh",
@@ -46,8 +73,14 @@ return {
         vim.keymap.set(
             "n",
             "<leader>sf",
-            builtin.find_files,
-            { desc = "[S]earch [F]iles" }
+            in_root("find_files", "Find Files"),
+            { desc = "[S]earch [F]iles (project)" }
+        )
+        vim.keymap.set(
+            "n",
+            "<leader>sF",
+            in_cwd("find_files", "Find Files"),
+            { desc = "[S]earch [F]iles (cwd)" }
         )
         vim.keymap.set(
             "n",
@@ -58,14 +91,26 @@ return {
         vim.keymap.set(
             "n",
             "<leader>sw",
-            builtin.grep_string,
-            { desc = "[S]earch current [W]ord" }
+            in_root("grep_string", "Word"),
+            { desc = "[S]earch current [W]ord (project)" }
+        )
+        vim.keymap.set(
+            "n",
+            "<leader>sW",
+            in_cwd("grep_string", "Word"),
+            { desc = "[S]earch current [W]ord (cwd)" }
         )
         vim.keymap.set(
             "n",
             "<leader>sg",
-            builtin.live_grep,
-            { desc = "[S]earch by [G]rep" }
+            in_root("live_grep", "Grep"),
+            { desc = "[S]earch by [G]rep (project)" }
+        )
+        vim.keymap.set(
+            "n",
+            "<leader>sG",
+            in_cwd("live_grep", "Grep"),
+            { desc = "[S]earch by [G]rep (cwd)" }
         )
         vim.keymap.set(
             "n",

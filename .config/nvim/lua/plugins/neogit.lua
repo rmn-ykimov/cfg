@@ -4,30 +4,12 @@
 -- The keys work on the repository of the file in the current window, not on
 -- Neovim's working directory, so a file opened from ~ still finds its repo.
 
--- Folder to look for the repository: the oil folder, the current file's
--- folder, or Neovim's working directory for other buffers
-local function start_dir()
-    if vim.bo.filetype == "oil" then
-        local ok, oil = pcall(require, "oil")
-        local dir = ok and oil.get_current_dir() or nil
-        if dir then
-            return dir
-        end
-    end
-    local name = vim.api.nvim_buf_get_name(0)
-    if vim.bo.buftype == "" and name ~= "" then
-        local dir = vim.fn.fnamemodify(name, ":p:h")
-        if vim.fn.isdirectory(dir) == 1 then
-            return dir
-        end
-    end
-    return vim.fn.getcwd()
-end
-
--- Root of the repository that holds start_dir(); start_dir() itself when
--- it is not in a repository (neogit then says so)
+-- Root of the repository that holds the current buffer's folder
+-- (core/root.lua: the oil folder, the file's folder or Neovim's working
+-- directory); that folder itself when it is not in a repository (neogit
+-- then says so)
 local function repo_dir()
-    local dir = start_dir()
+    local dir = require("core.root").start_dir()
     local root = require("neogit.lib.git").cli.worktree_root(dir)
     return root ~= "" and root or dir
 end
