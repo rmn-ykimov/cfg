@@ -20,7 +20,27 @@ return {
     cmd = { "Neotest" },
     opts = function()
         return {
-            adapters = { require("neotest-python") },
+            adapters = {
+                require("neotest-python")({
+                    -- the nearest .venv above the test file, so tests find
+                    -- their packages wherever nvim was started; otherwise
+                    -- the adapter's own lookup (VIRTUAL_ENV, root/.venv)
+                    python = function(root)
+                        local file = vim.api.nvim_buf_get_name(0)
+                        local venv = vim.fs.find(".venv", {
+                            upward = true,
+                            type = "directory",
+                            path = vim.fs.dirname(file),
+                        })[1]
+                        local python = venv and venv .. "/bin/python"
+                        if python and vim.uv.fs_stat(python) then
+                            return { python }
+                        end
+                        local base = require("neotest-python.base")
+                        return base.get_python_command(root)
+                    end,
+                }),
+            },
             -- result of each test as text at the end of its line
             status = { virtual_text = true },
             -- output window opens when a single run finishes
