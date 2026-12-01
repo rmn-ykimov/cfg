@@ -208,6 +208,11 @@ return {
                 vim.lsp.config(server_name, server)
                 vim.lsp.enable(server_name)
             end
+
+            -- Linked editing: renaming an XML/HTML tag renames its pair
+            -- (<scope> and </scope>) through the server (lemminx), built
+            -- into Neovim 0.12; on for every server that supports it
+            vim.lsp.linked_editing_range.enable(true)
         end,
     },
 }
