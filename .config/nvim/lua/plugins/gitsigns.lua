@@ -101,15 +101,15 @@ return {
                 -- Toggles
                 map(
                     "n",
-                    "<leader>tb",
+                    "<leader>ub",
                     gitsigns.toggle_current_line_blame,
-                    { desc = "[T]oggle git show [b]lame line" }
+                    { desc = "Toggle git [b]lame line" }
                 )
                 map(
                     "n",
-                    "<leader>tD",
+                    "<leader>uD",
                     gitsigns.preview_hunk_inline,
-                    { desc = "[T]oggle git show [D]eleted (inline preview)" }
+                    { desc = "Toggle git show [D]eleted (inline preview)" }
                 )
             end,
         },

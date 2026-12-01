@@ -1,5 +1,5 @@
 -- Debugger (nvim-dap) with its UI. The Java debug adapter and the launch
--- configurations come from nvim-java (see nvim_java.lua).
+-- configurations come from nvim-jdtls (see jdtls.lua).
 -- https://github.com/mfussenegger/nvim-dap
 
 return {

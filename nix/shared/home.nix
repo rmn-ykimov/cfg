@@ -35,6 +35,31 @@
     config.home.homeDirectory + "/cfg/.config/nvim"
   );
 
+  # Java debug and test extensions and the Lombok agent for nvim-jdtls
+  # (see .config/nvim/lua/plugins/jdtls.lua), at fixed paths.
+  xdg.dataFile =
+    let
+      vscjava = pkgs.vscode-extensions.vscjava // {
+        # The test extension must match the jdtls version: its plugin pins
+        # the ASM bundle jdtls ships (0.45.0 in nixpkgs wants ASM 9.9 and
+        # does not load in jdtls 1.63, which has ASM 9.10). Recheck this
+        # pair after `nix flake update` moves jdtls.
+        vscode-java-test = pkgs.vscode-utils.extensionFromVscodeMarketplace {
+          publisher = "vscjava";
+          name = "vscode-java-test";
+          version = "0.47.0";
+          hash = "sha256-UL9sCPstd857xs8KTckpkLPR+UkA1GvjIhE9HFtAJ0s=";
+        };
+      };
+      server = name: "share/vscode/extensions/vscjava.${name}/server";
+      ext = name: "${vscjava.${name}}/${server name}";
+    in
+    {
+      "nvim/jdtls/java-debug".source = ext "vscode-java-debug";
+      "nvim/jdtls/java-test".source = ext "vscode-java-test";
+      "nvim/jdtls/lombok.jar".source = "${pkgs.lombok}/share/java/lombok.jar";
+    };
+
   # ruff (Python formatter and linter): 79 columns as in PEP 8 for files
   # outside a project; a project's own pyproject.toml or ruff.toml wins.
   xdg.configFile."ruff/ruff.toml".text = ''

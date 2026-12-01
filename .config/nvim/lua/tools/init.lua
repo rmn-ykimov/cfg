@@ -16,6 +16,7 @@ local base = {
     ["tree-sitter"] = "nvim-treesitter parser builds",
     cc = "nvim-treesitter parser builds",
     magick = "image.nvim",
+    jdtls = "nvim-jdtls (Java)",
 }
 
 -- Programs that exist on some machines only: not reported elsewhere
@@ -43,8 +44,8 @@ function M.expected()
         table.insert(list, { prog, used_by })
     end
 
-    -- Enabled language servers with a plain command; jdtls is started by
-    -- nvim-java with its own command, so it is skipped here
+    -- Enabled language servers with a plain command (jdtls is started by
+    -- nvim-jdtls and listed in `base`)
     for name, _ in pairs(vim.lsp.config._configs or {}) do
         if name ~= "*" and vim.lsp.is_enabled(name) then
             local prog = first_word(vim.lsp.config[name].cmd)

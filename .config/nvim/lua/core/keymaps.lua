@@ -79,18 +79,18 @@ map("n", "<leader>wh", "<C-w>s", o("[W]indow split [h]orizontally"))
 map("n", "<leader>se", "<C-w>=", o("Make splits equal size"))
 map("n", "<leader>xs", "<cmd>close<CR>", o("Close split window"))
 
--- Tabs
-map("n", "<leader>to", "<cmd>tabnew<CR>", o("[T]ab [o]pen"))
-map("n", "<leader>tx", "<cmd>tabclose<CR>", o("[T]ab close"))
-map("n", "<leader>tn", "<cmd>tabn<CR>", o("[T]ab [n]ext"))
-map("n", "<leader>tp", "<cmd>tabp<CR>", o("[T]ab [p]revious"))
+-- Tabs (as in LazyVim; <leader>t is for tests)
+map("n", "<leader><Tab><Tab>", "<cmd>tabnew<CR>", o("New tab"))
+map("n", "<leader><Tab>d", "<cmd>tabclose<CR>", o("Close tab"))
+map("n", "<leader><Tab>]", "<cmd>tabnext<CR>", o("Next tab"))
+map("n", "<leader><Tab>[", "<cmd>tabprevious<CR>", o("Previous tab"))
 
--- Toggle line wrapping
-map("n", "<leader>tw", "<cmd>set wrap!<CR>", o("[T]oggle line [w]rap"))
+-- Toggles live on <leader>u (as in LazyVim)
+map("n", "<leader>uw", "<cmd>set wrap!<CR>", o("Toggle line [w]rap"))
 
 -- Undo history as a tree (built-in since Neovim 0.12, loaded on first use);
 -- moving in the tree window shows that version of the file
-map("n", "<leader>u", function()
+map("n", "<leader>U", function()
     vim.cmd.packadd("nvim.undotree")
     require("undotree").open()
 end, o("[U]ndo tree"))

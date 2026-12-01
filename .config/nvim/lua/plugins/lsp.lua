@@ -107,13 +107,13 @@ return {
                             vim.lsp.protocol.Methods.textDocument_inlayHint
                         )
                     then
-                        map("<leader>th", function()
+                        map("<leader>uh", function()
                             vim.lsp.inlay_hint.enable(
                                 not vim.lsp.inlay_hint.is_enabled({
                                     bufnr = event.buf,
                                 })
                             )
-                        end, "[T]oggle Inlay [H]ints")
+                        end, "Toggle inlay [h]ints")
                     end
                 end,
             })
@@ -124,9 +124,32 @@ return {
                 require("blink.cmp").get_lsp_capabilities(capabilities)
 
             -- Server name (as in `:help lspconfig-all`) = extra settings.
-            -- Java (jdtls) is started by nvim-java, not from here.
+            -- Java (jdtls) is started by nvim-jdtls (jdtls.lua), not here.
             local servers = {
-                pyright = {},
+                -- Python: use the project's .venv (uv, python -m venv) when
+                -- there is one in the project root, so imports from its
+                -- packages resolve without activating it first
+                pyright = {
+                    before_init = function(_, config)
+                        -- nearest .venv above the file being opened, so it
+                        -- is found even when the project has no marker
+                        -- file and the server root is a folder higher up
+                        local file = vim.api.nvim_buf_get_name(0)
+                        local venv = vim.fs.find(".venv", {
+                            upward = true,
+                            type = "directory",
+                            path = vim.fs.dirname(file),
+                        })[1]
+                        local python = venv and venv .. "/bin/python"
+                        if python and vim.uv.fs_stat(python) then
+                            config.settings = vim.tbl_deep_extend(
+                                "force",
+                                config.settings or {},
+                                { python = { pythonPath = python } }
+                            )
+                        end
+                    end,
+                },
                 -- Swift (also C/C++/Objective-C through its built-in clangd);
                 -- starts only where sourcekit-lsp is on PATH (Xcode on the
                 -- Mac), elsewhere nvim skips it quietly
