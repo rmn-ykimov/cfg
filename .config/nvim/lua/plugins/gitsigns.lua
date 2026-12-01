@@ -20,22 +20,15 @@ return {
                     vim.keymap.set(mode, l, r, opts)
                 end
 
-                -- Navigation
-                map("n", "]c", function()
-                    if vim.wo.diff then
-                        vim.cmd.normal({ "]c", bang = true })
-                    else
-                        gitsigns.nav_hunk("next")
-                    end
-                end, { desc = "Jump to next git [c]hange" })
+                -- Navigation: ]h [h as in LazyVim (]c [c are class moves,
+                -- treesitter_textobjects.lua)
+                map("n", "]h", function()
+                    gitsigns.nav_hunk("next")
+                end, { desc = "Jump to next git [h]unk" })
 
-                map("n", "[c", function()
-                    if vim.wo.diff then
-                        vim.cmd.normal({ "[c", bang = true })
-                    else
-                        gitsigns.nav_hunk("prev")
-                    end
-                end, { desc = "Jump to previous git [c]hange" })
+                map("n", "[h", function()
+                    gitsigns.nav_hunk("prev")
+                end, { desc = "Jump to previous git [h]unk" })
 
                 -- Actions
                 -- visual mode
