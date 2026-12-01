@@ -68,9 +68,12 @@ map("n", "<Left>", "<cmd>vertical resize -2<CR>", o("Window width -2"))
 map("n", "<Right>", "<cmd>vertical resize +2<CR>", o("Window width +2"))
 
 -- Buffers
-map("n", "<Tab>", "<cmd>bnext<CR>", o("Next buffer"))
-map("n", "<S-Tab>", "<cmd>bprevious<CR>", o("Previous buffer"))
-map("n", "<leader>x", "<cmd>bdelete!<CR>", o("Close buffer"))
+-- Shift-h/l as in LazyVim (also ]b and [b, built in). Not <Tab>: most
+-- terminals send <Tab> and <C-i> as one key, and <C-i> jumps forward.
+map("n", "<S-l>", "<cmd>bnext<CR>", o("Next buffer"))
+map("n", "<S-h>", "<cmd>bprevious<CR>", o("Previous buffer"))
+-- without !, so unsaved changes are not thrown away
+map("n", "<leader>x", "<cmd>bdelete<CR>", o("Close buffer"))
 map("n", "<leader>bn", "<cmd>enew<CR>", o("[B]uffer [n]ew"))
 
 -- Windows

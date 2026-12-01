@@ -41,11 +41,11 @@ vim.o.autoindent = true
 vim.o.smartindent = true
 vim.o.backspace = "indent,eol,start"
 
--- Search: case-insensitive unless \C or a capital letter; no highlight
--- after search
+-- Search: case-insensitive unless \C or a capital letter; matches stay
+-- highlighted until <Esc>
 vim.o.ignorecase = true
 vim.o.smartcase = true
-vim.o.hlsearch = false
+vim.o.hlsearch = true -- <Esc> clears it (keymaps.lua)
 vim.o.inccommand = "split" -- preview substitutions live
 
 -- Scrolling and splits
@@ -70,10 +70,4 @@ vim.o.fileencoding = "utf-8"
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300 -- wait for a mapped sequence
 
--- Completion menu
-vim.o.completeopt = "menuone,noselect"
-vim.o.pumheight = 10
 vim.opt.shortmess:append("c") -- no ins-completion-menu messages
-
--- Treat hyphenated-words as one word
-vim.opt.iskeyword:append("-")
