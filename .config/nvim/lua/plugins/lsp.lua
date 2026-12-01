@@ -130,6 +130,19 @@ return {
                 -- there is one in the project root, so imports from its
                 -- packages resolve without activating it first
                 pyright = {
+                    -- lspconfig's markers plus .venv, so a folder with just
+                    -- a .venv (no pyproject.toml) is a project too; without
+                    -- a root pyright ignores the pythonPath set below
+                    root_markers = {
+                        "pyrightconfig.json",
+                        "pyproject.toml",
+                        "setup.py",
+                        "setup.cfg",
+                        "requirements.txt",
+                        "Pipfile",
+                        ".venv",
+                        ".git",
+                    },
                     before_init = function(_, config)
                         -- nearest .venv above the file being opened, so it
                         -- is found even when the project has no marker
