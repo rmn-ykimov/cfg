@@ -45,10 +45,7 @@ return {
         -- its own keys in its own file; this only labels the groups.
         spec = {
             { "<leader>b", group = "[B]reakpoint and buffer" },
-            { "<leader>c", group = "[C]ode", mode = { "n", "x" } },
-            { "<leader>d", group = "[D]ocument" },
             { "<leader>g", group = "[G]it" },
-            { "<leader>r", group = "[R]ename" },
             { "<leader>s", group = "[S]earch" },
             { "<leader>w", group = "[W]indows and workspace" },
             { "<leader>x", group = "Close buffer or split" },

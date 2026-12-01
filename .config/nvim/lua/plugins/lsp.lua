@@ -36,37 +36,21 @@ return {
                             { buffer = event.buf, desc = "LSP: " .. desc }
                         )
                     end
+                    -- Neovim's own LSP keys (grr gri grt gO grn gra) are
+                    -- kept; the list ones open in Telescope with a
+                    -- preview instead of the quickfix list. grn (rename)
+                    -- and gra (code action) stay as Neovim sets them.
                     local tb = require("telescope.builtin")
-
                     -- back from a definition: <C-t>
                     map("gd", tb.lsp_definitions, "[G]oto [D]efinition")
-                    map("gr", tb.lsp_references, "[G]oto [R]eferences")
-                    map(
-                        "gI",
-                        tb.lsp_implementations,
-                        "[G]oto [I]mplementation"
-                    )
-                    map(
-                        "<leader>D",
-                        tb.lsp_type_definitions,
-                        "Type [D]efinition"
-                    )
-                    map(
-                        "<leader>ds",
-                        tb.lsp_document_symbols,
-                        "[D]ocument [S]ymbols"
-                    )
+                    map("grr", tb.lsp_references, "References")
+                    map("gri", tb.lsp_implementations, "Implementations")
+                    map("grt", tb.lsp_type_definitions, "Type definition")
+                    map("gO", tb.lsp_document_symbols, "Document symbols")
                     map(
                         "<leader>ws",
                         tb.lsp_dynamic_workspace_symbols,
                         "[W]orkspace [S]ymbols"
-                    )
-                    map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
-                    map(
-                        "<leader>ca",
-                        vim.lsp.buf.code_action,
-                        "[C]ode [A]ction",
-                        { "n", "x" }
                     )
                     -- declaration, not definition (e.g. a C header)
                     map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
