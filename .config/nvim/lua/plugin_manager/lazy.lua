@@ -25,6 +25,11 @@ end
 -- `:Lazy` window icons: Nerd Font ones, or plain unicode without it
 local function get_lazy_options()
     return {
+        -- No LuaRocks builds. The only plugin with a rockspec is image.nvim,
+        -- and its `magick` rock serves only the magick_rock processor; this
+        -- config uses magick_cli (the `magick` program), so the rock is not
+        -- needed, and building it wants a Lua 5.1 that is not installed.
+        rocks = { enabled = false },
         ui = {
             icons = vim.g.have_nerd_font and {} or {
                 cmd = "⌘",
