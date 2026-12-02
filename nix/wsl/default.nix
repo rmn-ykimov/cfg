@@ -45,6 +45,15 @@
     loadModels = [ "nomic-embed-text" ];
   };
 
+  # Docker for projects that bring their stack up with docker compose and
+  # for Testcontainers. Rootless: the daemon runs as the user, so no
+  # `docker` group (that group is root-equivalent); DOCKER_HOST points at
+  # the user's socket. Host ports below 1024 cannot be bound this way.
+  virtualisation.docker.rootless = {
+    enable = true;
+    setSocketVariable = true;
+  };
+
   # JDK, Maven and Java tools come from shared/packages.nix. Selenium:
   # WebDriverManager downloads chromedriver for this Chrome; it runs via
   # nix-ld.

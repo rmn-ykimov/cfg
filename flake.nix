@@ -93,6 +93,24 @@
         }
       );
 
+      # Node 22 for projects pinned to it (the shared list has Node 24):
+      # `nix develop ~/cfg#node22` in the project folder. pnpm/yarn come
+      # through corepack in the version the project's package.json names.
+      devShells.x86_64-linux.node22 =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          corepackTool =
+            name: pkgs.writeShellScriptBin name ''exec corepack ${name} "$@"'';
+        in
+        pkgs.mkShell {
+          packages = [
+            pkgs.nodejs_22
+            (corepackTool "pnpm")
+            (corepackTool "yarn")
+          ];
+          COREPACK_ENABLE_DOWNLOAD_PROMPT = "0";
+        };
+
       # sudo nixos-rebuild switch --impure --flake ~/cfg#wsl
       nixosConfigurations.wsl = nixos "wsl" [ nixos-wsl.nixosModules.wsl ];
 
