@@ -19,6 +19,12 @@ local base = {
     jdtls = "nvim-jdtls (Java)",
 }
 
+-- Language servers whose command is a function in nvim-lspconfig (it picks
+-- the project's own copy first): the program they fall back to
+local lsp_programs = {
+    eslint = "vscode-eslint-language-server",
+}
+
 -- Programs that exist on some machines only: not reported elsewhere
 local is_mac = vim.fn.has("mac") == 1
 local only_on = {
@@ -45,10 +51,18 @@ function M.expected()
     end
 
     -- Enabled language servers with a plain command (jdtls is started by
-    -- nvim-jdtls and listed in `base`)
+    -- nvim-jdtls and listed in `base`). A command given as a function is
+    -- not called here, since calling it starts the server: such servers
+    -- name their program in `lsp_programs`.
     for name, _ in pairs(vim.lsp.config._configs or {}) do
         if name ~= "*" and vim.lsp.is_enabled(name) then
-            local prog = first_word(vim.lsp.config[name].cmd)
+            local cmd = vim.lsp.config[name].cmd
+            local prog
+            if type(cmd) == "function" then
+                prog = lsp_programs[name]
+            else
+                prog = first_word(cmd)
+            end
             if prog then
                 table.insert(list, { prog, "LSP " .. name })
             end

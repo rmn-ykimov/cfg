@@ -163,6 +163,46 @@ return {
                         end
                     end,
                 },
+                -- TypeScript and JavaScript, settings as in LazyVim
+                -- (lang.typescript): the project's own TypeScript from
+                -- node_modules when there is one, imports follow moved
+                -- files, inlay hints for <leader>uh
+                vtsls = {
+                    settings = {
+                        complete_function_calls = true,
+                        vtsls = {
+                            autoUseWorkspaceTsdk = true,
+                            enableMoveToFileCodeAction = true,
+                            experimental = {
+                                maxInlayHintLength = 30,
+                                completion = {
+                                    enableServerSideFuzzyMatch = true,
+                                },
+                            },
+                        },
+                        typescript = {
+                            updateImportsOnFileMove = { enabled = "always" },
+                            suggest = { completeFunctionCalls = true },
+                            inlayHints = {
+                                enumMemberValues = { enabled = true },
+                                functionLikeReturnTypes = { enabled = true },
+                                parameterNames = { enabled = "literals" },
+                                parameterTypes = { enabled = true },
+                                propertyDeclarationTypes = { enabled = true },
+                                variableTypes = { enabled = false },
+                            },
+                        },
+                    },
+                },
+                -- ESLint: the project's rules as diagnostics, and its
+                -- autofixes on save before Prettier (conform.lua); starts
+                -- only where the project has an ESLint config. "auto" finds
+                -- the config of each package in a monorepo.
+                eslint = {
+                    settings = {
+                        workingDirectories = { mode = "auto" },
+                    },
+                },
                 -- Swift (also C/C++/Objective-C through its built-in clangd);
                 -- starts only where sourcekit-lsp is on PATH (Xcode on the
                 -- Mac), elsewhere nvim skips it quietly
@@ -195,6 +235,9 @@ return {
                     },
                 },
             }
+            -- the same settings for JavaScript files (as LazyVim does)
+            servers.vtsls.settings.javascript =
+                servers.vtsls.settings.typescript
 
             for server_name, server_config in pairs(servers) do
                 local server = server_config or {}

@@ -79,6 +79,13 @@ with pkgs;
   ### NodeJS
   nodejs_24
 
+  ### TypeScript and JavaScript
+  vtsls # language server; uses the project's own TypeScript when present
+  vscode-langservers-extracted # ESLint language server
+  # Formatter for code outside projects that pin their own (a project's
+  # node_modules/.bin/prettier and its config win, see conform.lua)
+  prettier
+
   ### Java
   temurin-bin-25
   (maven.override { jdk_headless = temurin-bin-25; })
