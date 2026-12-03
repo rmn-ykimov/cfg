@@ -29,10 +29,16 @@ local moves = {
     },
 }
 
--- Buffer keys only where the language has textobject queries
+-- Buffer keys only where the parser is installed and the language has
+-- textobject queries. query.get() throws when the queries exist but the
+-- parser does not, so check the parser first (language.add returns nil).
 local function attach(buf)
     local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
-    if not lang or not vim.treesitter.query.get(lang, "textobjects") then
+    if not lang or not vim.treesitter.language.add(lang) then
+        return
+    end
+    local ok, query = pcall(vim.treesitter.query.get, lang, "textobjects")
+    if not ok or not query then
         return
     end
     for method, keys in pairs(moves) do
