@@ -29,11 +29,13 @@
     magicmouse.MouseButtonMode = "OneButton";
   };
 
-  # Firewall stealth mode: the host answers no probes (no ICMP echo, no RST
-  # on closed ports), so port scans see nothing. Set through an activation
-  # script because macOS has no supported config file for this switch.
-  system.activationScripts.firewallStealth.text = ''
-    /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on >/dev/null 2>&1 || true
+  networking.applicationFirewall.enableStealthMode = true;
+
+  # Verify the running firewall, not just the setter exit status.
+  system.activationScripts.postActivation.text = ''
+    if ! /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | /usr/bin/grep -Fx "Firewall stealth mode is on"; then
+      echo "warning: firewall stealth mode did not report on" >&2
+    fi
   '';
 
   # Keep the machine up so rex sessions stay reachable from the sandbox;
