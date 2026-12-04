@@ -67,6 +67,11 @@
       #"gimp"
       "google-chrome"
       "obsidian"
+      # Keep the CLI and terminfo in Home Manager.
+      {
+        name = "rex-app";
+        args.no_binaries = true;
+      }
       "zotero"
       #"tailscale"
     ];
