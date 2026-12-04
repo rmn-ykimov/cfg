@@ -50,7 +50,6 @@
   homebrew = {
     enable = true;
     casks = [
-      "ghostty"
       #"jupyterlab"
       #"vlc"
       "godot-mono"

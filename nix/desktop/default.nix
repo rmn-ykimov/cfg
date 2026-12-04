@@ -51,7 +51,6 @@
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
-    ghostty
     obsidian
   ];
 
