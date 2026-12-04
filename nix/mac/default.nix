@@ -29,6 +29,11 @@
     magicmouse.MouseButtonMode = "OneButton";
   };
 
+  # macOS ignores the unmanaged screen-lock defaults. Install this profile
+  # once in System Settings > General > Device Management; no MDM is needed.
+  environment.etc."immediate-screen-lock.mobileconfig".source =
+    ./immediate-screen-lock.mobileconfig;
+
   networking.applicationFirewall.enableStealthMode = true;
 
   # Verify the running firewall, not just the setter exit status.
