@@ -10,8 +10,6 @@
 
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Podgorica";
-  # Dates as "9 Dec 2026", 24-hour clock; the rest stays en_US.
-  i18n.extraLocaleSettings.LC_TIME = "en_GB.UTF-8";
 
   # GNOME on X11, US keyboard
   services.xserver.enable = true;

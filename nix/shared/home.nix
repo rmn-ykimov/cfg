@@ -26,16 +26,11 @@
       "/home/${username}"
   );
   home.packages = import ./packages.nix { inherit pkgs; };
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    # GNU ls: "9 Dec 2026 10:37"
-    TIME_STYLE = "+%-d %b %Y %H:%M";
-  };
-  # git with LFS; git log and show: "9 Dec 2026 10:37" in local time.
+  home.sessionVariables.EDITOR = "nvim";
+  # git with LFS (date format: nix/shared/locale.nix)
   programs.git = {
     enable = true;
     lfs.enable = true;
-    settings.log.date = "format-local:%-d %b %Y %H:%M";
   };
   # Tools installed outside Nix put their launchers here (Hermes CLI).
   home.sessionPath = [ "$HOME/.local/bin" ];

@@ -38,6 +38,8 @@
     let
       username = "roman";
       specialArgs = { inherit inputs self username; };
+      # Language, date and clock settings (nix/shared/locale.nix)
+      locale = import ./nix/shared/locale.nix;
 
       # Modules of one host: `extra` first, then its folder nix/<name>/ with
       # default.nix (the system) and home.nix (Home Manager, on top of
@@ -52,7 +54,10 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = specialArgs;
-              sharedModules = [ ./nix/shared/home.nix ];
+              sharedModules = [
+                ./nix/shared/home.nix
+                locale.home
+              ];
               users.${username} = import ./nix/${name}/home.nix;
             };
           }
@@ -69,6 +74,7 @@
           modules = host name (
             [
               home-manager.nixosModules.home-manager
+              locale.nixos
               (
                 { pkgs, ... }:
                 {
@@ -128,6 +134,7 @@
         modules = host "mac" [
           home-manager.darwinModules.home-manager
           nix-homebrew.darwinModules.nix-homebrew
+          locale.darwin
         ];
       };
     };
