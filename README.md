@@ -21,7 +21,7 @@ shared/              the same on every host
   lua.nix            LuaJIT, luarocks, stylua, the Lua language server
   rust.nix           rustc, cargo
   zig.nix            Zig
-  csharp.nix         .NET SDK
+  csharp.nix         .NET SDK on Linux (the Mac has Homebrew's, for Godot)
   markdown.nix       markdownlint
   build.nix          gcc, make, cmake, scons, pkg-config
   databases.nix      PostgreSQL client; the server on the wsl host
@@ -100,6 +100,11 @@ without it the build stops with a message saying so.
 
 `nix flake update` in `~/cfg` moves every host to the same new versions;
 then switch each host. `nix fmt` formats every `.nix` file.
+
+## Check
+
+`nix flake check --impure` evaluates all three hosts on any machine (the
+Mac config too, without building it), so a mistake shows up before a push.
 
 ## Node 22 shell
 

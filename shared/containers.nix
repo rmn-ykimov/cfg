@@ -15,5 +15,8 @@
       };
     };
 
-  packages = pkgs: [ pkgs.docker-compose ];
+  packages = pkgs: [
+    pkgs.docker-compose
+    #pkgs.minikube
+  ];
 }

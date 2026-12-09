@@ -27,10 +27,7 @@ with pkgs;
   age
 
   # Shell and Terminal
-  # (zsh, starship, zoxide and broot come from shared/programs/)
-
-  ## Terminal Multiplexer
-  tmux
+  # (zsh, starship, zoxide, broot and rex come from shared/programs/)
 
   ## Shell Utilities
   tldr
@@ -60,11 +57,8 @@ with pkgs;
   ## rust.nix, zig.nix, nix.nix, csharp.nix, markdown.nix, build.nix,
   ## databases.nix, containers.nix
 
-  #vscode
   #claude-code
 
   #anki-bin
   #zoom-us
-  #dbeaver-bin
-  #minikube
 ]

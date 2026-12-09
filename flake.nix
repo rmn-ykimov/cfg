@@ -127,6 +127,23 @@
         }
       );
 
+      # `nix flake check --impure` evaluates every host: the NixOS hosts
+      # are checked by Nix itself (wsl reads a file outside the repo, hence
+      # --impure); this adds the Mac, which Nix does not check, so a
+      # mistake in its config shows up on any machine before a push.
+      # Evaluation only, nothing of the Mac is built.
+      checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
+        system:
+        let
+          mac = self.darwinConfigurations.mac.system.drvPath;
+        in
+        {
+          mac = nixpkgs.legacyPackages.${system}.writeText "mac-evaluates" (
+            builtins.unsafeDiscardStringContext mac
+          );
+        }
+      );
+
       # Node 22 for projects pinned to it (shared/node.nix has Node 24):
       # `nix develop ~/cfg#node22` in the project folder. pnpm/yarn come
       # through corepack in the version the project's package.json names.

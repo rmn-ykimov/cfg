@@ -9,6 +9,7 @@
       home.packages = [
         pkgs.neovim
         pkgs.tree-sitter # nvim-treesitter builds parsers with it
+        #pkgs.vscode
       ];
       home.sessionVariables.EDITOR = "nvim";
 

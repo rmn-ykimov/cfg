@@ -62,5 +62,8 @@ in
     };
 
   # psql, pg_dump and the other client programs
-  packages = pkgs: [ pkgs.${postgresql} ];
+  packages = pkgs: [
+    pkgs.${postgresql}
+    #pkgs.dbeaver-bin
+  ];
 }
