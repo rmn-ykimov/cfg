@@ -1,6 +1,6 @@
 # Containers for every host, in one place: docker compose on all hosts
 # and the Docker daemon on the wsl host. flake.nix adds `nixos` to the
-# NixOS hosts and `home` to Home Manager on all hosts.
+# NixOS hosts and installs `packages` on all hosts.
 {
   # Docker for projects that bring their stack up with docker compose and
   # for Testcontainers. Rootless: the daemon runs as the user, so no
@@ -15,9 +15,5 @@
       };
     };
 
-  home =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.docker-compose ];
-    };
+  packages = pkgs: [ pkgs.docker-compose ];
 }

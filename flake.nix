@@ -40,8 +40,9 @@
       specialArgs = { inherit inputs self username; };
 
       # Topics kept in one file each, for every host. A topic file returns
-      # up to three modules: `nixos` (NixOS hosts), `darwin` (the Mac) and
-      # `home` (Home Manager on all hosts); `part` collects one kind.
+      # up to four parts: `packages` (a list built from pkgs, installed
+      # through Home Manager on all hosts) and the modules `nixos` (NixOS
+      # hosts), `darwin` (the Mac) and `home` (Home Manager on all hosts).
       topics = map import [
         ./nix/shared/locale.nix
         ./nix/shared/java.nix
@@ -57,7 +58,16 @@
         ./nix/shared/containers.nix
         ./nix/shared/nix.nix
       ];
+      # `part` collects the modules of one kind; `topicPackages` turns
+      # each `packages` list into a Home Manager module.
       part = kind: map (t: t.${kind} or { }) topics;
+      topicPackages = map (
+        t:
+        { pkgs, ... }:
+        {
+          home.packages = t.packages pkgs;
+        }
+      ) (builtins.filter (t: t ? packages) topics);
 
       # Modules of one host: `extra` first, then its folder nix/<name>/ with
       # default.nix (the system) and home.nix (Home Manager, on top of
@@ -71,7 +81,11 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = specialArgs;
-              sharedModules = [ ./nix/shared/home.nix ] ++ part "home";
+              sharedModules = [
+                ./nix/shared/home.nix
+              ]
+              ++ part "home"
+              ++ topicPackages;
               users.${username} = import ./nix/${name}/home.nix;
             };
           }

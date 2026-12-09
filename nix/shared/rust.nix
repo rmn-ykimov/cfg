@@ -1,12 +1,7 @@
-# Rust for every host, in one place: the compiler and cargo.
-# flake.nix adds `home` to Home Manager on all hosts.
+# Rust for every host: the compiler and cargo.
 {
-  home =
-    { pkgs, ... }:
-    {
-      home.packages = [
-        pkgs.rustc
-        pkgs.cargo
-      ];
-    };
+  packages = pkgs: [
+    pkgs.rustc
+    pkgs.cargo
+  ];
 }

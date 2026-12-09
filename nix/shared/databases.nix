@@ -1,6 +1,6 @@
 # Databases for every host, in one place: the PostgreSQL client on all
 # hosts and the server on the wsl host. flake.nix adds `nixos` to the
-# NixOS hosts and `home` to Home Manager on all hosts.
+# NixOS hosts and installs `packages` on all hosts.
 let
   # One PostgreSQL release for the client and the server.
   postgresql = "postgresql_18";
@@ -61,10 +61,6 @@ in
       };
     };
 
-  home =
-    { pkgs, ... }:
-    {
-      # psql, pg_dump and the other client programs
-      home.packages = [ pkgs.${postgresql} ];
-    };
+  # psql, pg_dump and the other client programs
+  packages = pkgs: [ pkgs.${postgresql} ];
 }

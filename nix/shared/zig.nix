@@ -1,9 +1,4 @@
-# Zig for every host, in one place.
-# flake.nix adds `home` to Home Manager on all hosts.
+# Zig for every host.
 {
-  home =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.zig ];
-    };
+  packages = pkgs: [ pkgs.zig ];
 }

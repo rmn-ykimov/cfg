@@ -77,6 +77,9 @@ flowchart LR
     mac --> omac["darwinConfigurations.mac"]
 ```
 
+A topic file returns a `packages` list for every host and, where it needs
+them, the modules `nixos`, `darwin` and `home`; `flake.nix` lists the files.
+
 ## Apply
 
 ```shell

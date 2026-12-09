@@ -1,9 +1,4 @@
-# Markdown for every host, in one place: the linter.
-# flake.nix adds `home` to Home Manager on all hosts.
+# Markdown for every host: the linter.
 {
-  home =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.markdownlint-cli ];
-    };
+  packages = pkgs: [ pkgs.markdownlint-cli ];
 }
