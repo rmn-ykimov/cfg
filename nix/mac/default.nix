@@ -37,9 +37,14 @@
     NSGlobalDomain.AppleICUForce24HourTime = true;
     menuExtraClock.Show24Hour = true;
     # Short and medium dates as "9 Dec 2026" in Finder and apps.
-    CustomUserPreferences.NSGlobalDomain.AppleICUDateFormatStrings = {
-      "1" = "d MMM y";
-      "2" = "d MMM y";
+    # Region UK (language stays English US): the menu bar clock ignores
+    # the formats above and orders day and month by region.
+    CustomUserPreferences.NSGlobalDomain = {
+      AppleICUDateFormatStrings = {
+        "1" = "d MMM y";
+        "2" = "d MMM y";
+      };
+      AppleLocale = "en_GB";
     };
   };
 
