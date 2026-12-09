@@ -13,7 +13,6 @@
     ./programs/starship.nix
     ./programs/broot.nix
     ./programs/zoxide.nix
-    ./programs/rex.nix
   ];
 
   home.username = username;

@@ -46,6 +46,7 @@
       topics = map import [
         ./shared/locale.nix
         ./shared/programs/zsh.nix
+        ./shared/programs/rex.nix
         ./shared/editor.nix
         ./shared/java.nix
         ./shared/python.nix

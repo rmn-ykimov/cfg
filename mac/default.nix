@@ -54,16 +54,6 @@
     fi
   '';
 
-  # Keep the machine up so rex sessions stay reachable from the sandbox;
-  # the display may still sleep.
-  launchd.agents.caffeinate-rex = {
-    command = "/usr/bin/caffeinate -ims";
-    serviceConfig = {
-      RunAtLoad = true;
-      KeepAlive = true;
-    };
-  };
-
   # Apps with a window come from Homebrew; the shared package list comes
   # through Home Manager (shared/home.nix), like on the other hosts.
   nix-homebrew = {
