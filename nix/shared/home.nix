@@ -30,10 +30,10 @@
   # Tools installed outside Nix put their launchers here (Hermes CLI).
   home.sessionPath = [ "$HOME/.local/bin" ];
 
-  # ~/.config/nvim points at the live folder in the repo (expects it at ~/Projects/cfg),
+  # ~/.config/nvim points at the live folder in the repo (expects it at ~/cfg),
   # so nvim config edits apply without a rebuild.
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink (
-    config.home.homeDirectory + "/Projects/cfg/.config/nvim"
+    config.home.homeDirectory + "/cfg/.config/nvim"
   );
 
   # Java debug and test extensions and the Lombok agent for nvim-jdtls
