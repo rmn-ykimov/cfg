@@ -21,6 +21,9 @@ nix/
     lua.nix          LuaJIT, luarocks, stylua, the Lua language server
     rust.nix         rustc, cargo
     zig.nix          Zig
+    csharp.nix       .NET SDK
+    markdown.nix     markdownlint
+    build.nix        gcc, make, cmake, scons, pkg-config
     programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
@@ -47,6 +50,8 @@ flowchart LR
             settings["locale.nix, nix.nix"]
             langs["java.nix, python.nix, node.nix"]
             langs2["lua.nix, rust.nix, zig.nix"]
+            langs3["csharp.nix, markdown.nix"]
+            build["build.nix"]
         end
     end
 

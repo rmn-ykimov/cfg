@@ -48,7 +48,6 @@ with pkgs;
   djvulibre
   #blender
 
-  pkg-config
   imagemagick
 
   # Development
@@ -60,20 +59,12 @@ with pkgs;
   ## Version Control
   # (git and git-lfs come from programs.git in nix/shared/home.nix)
 
-  ## Languages and Compilers
-  gcc
-
-  markdownlint-cli
-
-  ### Languages with a file of their own in nix/shared/:
-  ### java.nix, python.nix, node.nix, lua.nix, rust.nix, zig.nix, nix.nix
+  ## Languages and build tools have a file of their own in nix/shared/:
+  ## java.nix, python.nix, node.nix, lua.nix, rust.nix, zig.nix, nix.nix,
+  ## csharp.nix, markdown.nix, build.nix
 
   ## Development Tools
   tree-sitter
-  scons
-  cmake
-  gnumake
-  dotnetCorePackages.sdk_9_0-bin
   #claude-code
 
   #anki-bin

@@ -50,6 +50,9 @@
         ./nix/shared/lua.nix
         ./nix/shared/rust.nix
         ./nix/shared/zig.nix
+        ./nix/shared/csharp.nix
+        ./nix/shared/markdown.nix
+        ./nix/shared/build.nix
         ./nix/shared/nix.nix
       ];
       part = kind: map (t: t.${kind} or { }) topics;
