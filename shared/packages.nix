@@ -50,9 +50,7 @@ with pkgs;
 
   # Development
 
-  ## Editors and IDEs
-  neovim
-  #vscode
+  ## Neovim and the tree-sitter CLI come from shared/editor.nix.
 
   ## Version Control
   # (git and git-lfs come from programs.git in shared/home.nix)
@@ -62,8 +60,7 @@ with pkgs;
   ## rust.nix, zig.nix, nix.nix, csharp.nix, markdown.nix, build.nix,
   ## databases.nix, containers.nix
 
-  ## Development Tools
-  tree-sitter
+  #vscode
   #claude-code
 
   #anki-bin

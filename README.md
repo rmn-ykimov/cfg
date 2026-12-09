@@ -13,6 +13,7 @@ shared/              the same on every host
   home.nix           Home Manager base for every host
   packages.nix       packages on every host that belong to no topic below
   locale.nix         language, date and clock settings for every host
+  editor.nix         Neovim, tree-sitter CLI, EDITOR, link to .config/nvim
   nix.nix            Nix settings; nixfmt and the nixd language server
   java.nix           JDK, Maven, Java tooling for Neovim
   python.nix         Python, uv, ruff, pyright
@@ -47,7 +48,7 @@ flowchart LR
         packages["packages.nix<br/>tools outside any topic"]
         programs["programs/"]
         subgraph topics["topics: one file each, system and home parts"]
-            settings["locale.nix, nix.nix"]
+            settings["locale.nix, nix.nix, editor.nix"]
             langs["java.nix, python.nix, node.nix"]
             langs2["lua.nix, rust.nix, zig.nix"]
             langs3["csharp.nix, markdown.nix"]
@@ -67,7 +68,7 @@ flowchart LR
     flake --> shared
     home --> packages
     home --> programs
-    home -. "link ~/.config/nvim" .-> nvim
+    settings -. "link ~/.config/nvim" .-> nvim
     shared --> wsl
     shared --> desktop
     shared --> mac

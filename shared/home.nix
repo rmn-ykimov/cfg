@@ -1,7 +1,6 @@
 # Home Manager settings for every host (added by flake.nix); each host's
 # home.nix adds its own.
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -26,7 +25,6 @@
       "/home/${username}"
   );
   home.packages = import ./packages.nix { inherit pkgs; };
-  home.sessionVariables.EDITOR = "nvim";
   # git with LFS (date format: shared/locale.nix)
   programs.git = {
     enable = true;
@@ -34,12 +32,6 @@
   };
   # Tools installed outside Nix put their launchers here (Hermes CLI).
   home.sessionPath = [ "$HOME/.local/bin" ];
-
-  # ~/.config/nvim points at the live folder in the repo (expects it at ~/cfg),
-  # so nvim config edits apply without a rebuild.
-  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink (
-    config.home.homeDirectory + "/cfg/.config/nvim"
-  );
 
   programs = {
     fzf.enable = true;

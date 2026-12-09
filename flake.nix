@@ -45,6 +45,7 @@
       # hosts), `darwin` (the Mac) and `home` (Home Manager on all hosts).
       topics = map import [
         ./shared/locale.nix
+        ./shared/editor.nix
         ./shared/java.nix
         ./shared/python.nix
         ./shared/node.nix
