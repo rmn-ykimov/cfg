@@ -47,6 +47,10 @@
         ./nix/shared/java.nix
         ./nix/shared/python.nix
         ./nix/shared/node.nix
+        ./nix/shared/lua.nix
+        ./nix/shared/rust.nix
+        ./nix/shared/zig.nix
+        ./nix/shared/nix.nix
       ];
       part = kind: map (t: t.${kind} or { }) topics;
 
@@ -56,7 +60,6 @@
       host =
         name: extra:
         [
-          ./nix/shared/nix.nix
           {
             home-manager = {
               useGlobalPkgs = true;

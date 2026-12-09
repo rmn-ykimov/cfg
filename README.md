@@ -11,13 +11,16 @@ flake.lock           one lock for all hosts
 .config/nvim/        Neovim config (lazy.nvim, one file per plugin)
 nix/
   shared/
-    nix.nix          Nix settings for every host
     home.nix         Home Manager base for every host
-    packages.nix     package list installed on every host
+    packages.nix     packages on every host that belong to no topic below
     locale.nix       language, date and clock settings for every host
+    nix.nix          Nix settings; nixfmt and the nixd language server
     java.nix         JDK, Maven, Java tooling for Neovim
     python.nix       Python, uv, ruff, pyright
     node.nix         Node, TypeScript and ESLint servers, prettier
+    lua.nix          LuaJIT, luarocks, stylua, the Lua language server
+    rust.nix         rustc, cargo
+    zig.nix          Zig
     programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
@@ -37,11 +40,14 @@ flowchart LR
     flake["flake.nix<br/>inputs, one flake.lock"]
 
     subgraph shared["nix/shared: the same on every host"]
-        nix["nix.nix<br/>Nix settings"]
         home["home.nix<br/>Home Manager base"]
-        packages["packages.nix"]
+        packages["packages.nix<br/>tools outside any topic"]
         programs["programs/"]
-        topics["topics: locale, java, python, node<br/>system and home parts"]
+        subgraph topics["topics: one file each, system and home parts"]
+            settings["locale.nix, nix.nix"]
+            langs["java.nix, python.nix, node.nix"]
+            langs2["lua.nix, rust.nix, zig.nix"]
+        end
     end
 
     subgraph hosts["nix/&lt;host&gt;: what only this machine needs"]

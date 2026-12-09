@@ -65,31 +65,8 @@ with pkgs;
 
   markdownlint-cli
 
-  ### Python
-  # (interpreter, uv, ruff and pyright: nix/shared/python.nix)
-
-  ### Lua
-  luajit
-  luajitPackages.luarocks
-  stylua
-  lua-language-server
-
-  ### Zig
-  zig
-
-  ### NodeJS, TypeScript and JavaScript
-  # (Node, language servers and prettier: nix/shared/node.nix)
-
-  ### Java
-  # (JDK, Maven, language servers and formatter: nix/shared/java.nix)
-
-  ### Rust
-  rustc
-  cargo
-
-  ### Nix
-  nixfmt
-  nixd
+  ### Languages with a file of their own in nix/shared/:
+  ### java.nix, python.nix, node.nix, lua.nix, rust.nix, zig.nix, nix.nix
 
   ## Development Tools
   tree-sitter
