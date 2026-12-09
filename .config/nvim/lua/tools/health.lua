@@ -9,7 +9,7 @@ function M.check()
     for _, m in ipairs(res.missing) do
         h.error(
             m[1] .. " is missing (" .. m[2] .. ")",
-            "Add it to nix/shared/packages.nix or remove the setting"
+            "Add it to its language file in shared/ or remove the setting"
         )
     end
     for _, o in ipairs(res.ok) do

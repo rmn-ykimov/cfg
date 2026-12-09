@@ -27,7 +27,7 @@
   );
   home.packages = import ./packages.nix { inherit pkgs; };
   home.sessionVariables.EDITOR = "nvim";
-  # git with LFS (date format: nix/shared/locale.nix)
+  # git with LFS (date format: shared/locale.nix)
   programs.git = {
     enable = true;
     lfs.enable = true;

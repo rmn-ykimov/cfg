@@ -1,5 +1,5 @@
--- Language servers. The servers themselves come from Nix
--- (nix/shared/packages.nix); this file only configures and enables them.
+-- Language servers. The servers themselves come from Nix (the language
+-- files in shared/); this file only configures and enables them.
 -- https://github.com/neovim/nvim-lspconfig
 -- https://github.com/folke/lazydev.nvim
 -- https://github.com/saghen/blink.cmp (completion capabilities)

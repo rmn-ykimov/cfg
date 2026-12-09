@@ -1,7 +1,7 @@
 # Java for every host, in one place: the JDK and Maven, the Java and XML
 # language servers, the formatter, and the files nvim-jdtls needs.
 # flake.nix adds `nixos` to the NixOS hosts and `home` to Home Manager.
-# The extra root CA for this JDK is added in nix/wsl/certs.nix, which
+# The extra root CA for this JDK is added in wsl/certs.nix, which
 # reads `jdk` from here.
 let
   # The one JDK: projects, Maven and JAVA_HOME (projects keep their own

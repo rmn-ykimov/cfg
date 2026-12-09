@@ -65,7 +65,7 @@
   };
 
   # Apps with a window come from Homebrew; the shared package list comes
-  # through Home Manager (nix/shared/home.nix), like on the other hosts.
+  # through Home Manager (shared/home.nix), like on the other hosts.
   nix-homebrew = {
     enable = true;
     enableRosetta = true;

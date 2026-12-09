@@ -27,7 +27,7 @@ with pkgs;
   age
 
   # Shell and Terminal
-  # (zsh, starship, zoxide and broot come from nix/shared/programs/)
+  # (zsh, starship, zoxide and broot come from shared/programs/)
 
   ## Terminal Multiplexer
   tmux
@@ -55,10 +55,10 @@ with pkgs;
   #vscode
 
   ## Version Control
-  # (git and git-lfs come from programs.git in nix/shared/home.nix)
+  # (git and git-lfs come from programs.git in shared/home.nix)
 
   ## Languages, build tools, databases and containers have a file of
-  ## their own in nix/shared/: java.nix, python.nix, node.nix, lua.nix,
+  ## their own in shared/: java.nix, python.nix, node.nix, lua.nix,
   ## rust.nix, zig.nix, nix.nix, csharp.nix, markdown.nix, build.nix,
   ## databases.nix, containers.nix
 

@@ -1,7 +1,7 @@
 -- Every tool the config calls must exist as a program: language servers
 -- from lsp.lua, formatters from conform.lua, linters from lint.lua and the
--- programs plugins need. The programs come from Nix
--- (nix/shared/packages.nix), the settings from this config, and nothing else
+-- programs plugins need. The programs come from Nix (the files in
+-- shared/), the settings from this config, and nothing else
 -- links the two; this module compares them.
 --   :checkhealth tools  - full report
 --   at start            - one warning if something is missing

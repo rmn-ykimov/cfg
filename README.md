@@ -9,32 +9,31 @@ desktop and NixOS-WSL, plus a Neovim configuration based on kickstart.nvim.
 flake.nix            inputs and the three hosts: wsl, desktop, mac
 flake.lock           one lock for all hosts
 .config/nvim/        Neovim config (lazy.nvim, one file per plugin)
-nix/
-  shared/
-    home.nix         Home Manager base for every host
-    packages.nix     packages on every host that belong to no topic below
-    locale.nix       language, date and clock settings for every host
-    nix.nix          Nix settings; nixfmt and the nixd language server
-    java.nix         JDK, Maven, Java tooling for Neovim
-    python.nix       Python, uv, ruff, pyright
-    node.nix         Node, TypeScript and ESLint servers, prettier
-    lua.nix          LuaJIT, luarocks, stylua, the Lua language server
-    rust.nix         rustc, cargo
-    zig.nix          Zig
-    csharp.nix       .NET SDK
-    markdown.nix     markdownlint
-    build.nix        gcc, make, cmake, scons, pkg-config
-    databases.nix    PostgreSQL client; the server on the wsl host
-    containers.nix   docker compose; the Docker daemon on the wsl host
-    programs/        zsh, starship, broot, zoxide, rex
-  <host>/            one folder per host, named like the flake output
-    default.nix      the system
-    home.nix         Home Manager additions for this host
-  wsl/               NixOS-WSL
-    certs.nix        extra root CA for system, Node, Python and the JDK
-    nix-ld.nix       libraries for prebuilt Linux binaries
-  desktop/           NixOS desktop (GNOME)
-  mac/               macOS (nix-darwin + nix-homebrew)
+shared/              the same on every host
+  home.nix           Home Manager base for every host
+  packages.nix       packages on every host that belong to no topic below
+  locale.nix         language, date and clock settings for every host
+  nix.nix            Nix settings; nixfmt and the nixd language server
+  java.nix           JDK, Maven, Java tooling for Neovim
+  python.nix         Python, uv, ruff, pyright
+  node.nix           Node, TypeScript and ESLint servers, prettier
+  lua.nix            LuaJIT, luarocks, stylua, the Lua language server
+  rust.nix           rustc, cargo
+  zig.nix            Zig
+  csharp.nix         .NET SDK
+  markdown.nix       markdownlint
+  build.nix          gcc, make, cmake, scons, pkg-config
+  databases.nix      PostgreSQL client; the server on the wsl host
+  containers.nix     docker compose; the Docker daemon on the wsl host
+  programs/          zsh, starship, broot, zoxide, rex
+<host>/              one folder per host, named like the flake output
+  default.nix        the system
+  home.nix           Home Manager additions for this host
+wsl/                 NixOS-WSL
+  certs.nix          extra root CA for system, Node, Python and the JDK
+  nix-ld.nix         libraries for prebuilt Linux binaries
+desktop/             NixOS desktop (GNOME)
+mac/                 macOS (nix-darwin + nix-homebrew)
 ```
 
 ## How a host is put together
@@ -43,7 +42,7 @@ nix/
 flowchart LR
     flake["flake.nix<br/>inputs, one flake.lock"]
 
-    subgraph shared["nix/shared: the same on every host"]
+    subgraph shared["shared/: the same on every host"]
         home["home.nix<br/>Home Manager base"]
         packages["packages.nix<br/>tools outside any topic"]
         programs["programs/"]
@@ -57,7 +56,7 @@ flowchart LR
         end
     end
 
-    subgraph hosts["nix/&lt;host&gt;: what only this machine needs"]
+    subgraph hosts["&lt;host&gt;/: what only this machine needs"]
         wsl["wsl<br/>NixOS-WSL"]
         desktop["desktop<br/>NixOS, GNOME"]
         mac["mac<br/>nix-darwin, Homebrew"]

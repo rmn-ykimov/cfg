@@ -1,9 +1,9 @@
 -- Java: language server (jdtls), debugger and test runner through
 -- nvim-jdtls, as in LazyVim and AstroNvim. Its test runner handles TestNG
 -- as well as JUnit.
--- The programs come from Nix: jdtls from nix/shared/packages.nix; the
--- debug and test extensions and the Lombok agent are linked by Home
--- Manager into ~/.local/share/nvim/jdtls (nix/shared/home.nix).
+-- The programs come from Nix (shared/java.nix): jdtls itself, and the
+-- debug and test extensions and the Lombok agent, which Home Manager
+-- links into ~/.local/share/nvim/jdtls.
 -- Formatting stays with google-java-format (conform.lua).
 -- https://github.com/mfussenegger/nvim-jdtls
 local extensions = vim.fn.stdpath("data") .. "/jdtls"

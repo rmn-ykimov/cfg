@@ -44,19 +44,19 @@
       # through Home Manager on all hosts) and the modules `nixos` (NixOS
       # hosts), `darwin` (the Mac) and `home` (Home Manager on all hosts).
       topics = map import [
-        ./nix/shared/locale.nix
-        ./nix/shared/java.nix
-        ./nix/shared/python.nix
-        ./nix/shared/node.nix
-        ./nix/shared/lua.nix
-        ./nix/shared/rust.nix
-        ./nix/shared/zig.nix
-        ./nix/shared/csharp.nix
-        ./nix/shared/markdown.nix
-        ./nix/shared/build.nix
-        ./nix/shared/databases.nix
-        ./nix/shared/containers.nix
-        ./nix/shared/nix.nix
+        ./shared/locale.nix
+        ./shared/java.nix
+        ./shared/python.nix
+        ./shared/node.nix
+        ./shared/lua.nix
+        ./shared/rust.nix
+        ./shared/zig.nix
+        ./shared/csharp.nix
+        ./shared/markdown.nix
+        ./shared/build.nix
+        ./shared/databases.nix
+        ./shared/containers.nix
+        ./shared/nix.nix
       ];
       # `part` collects the modules of one kind; `topicPackages` turns
       # each `packages` list into a Home Manager module.
@@ -69,9 +69,9 @@
         }
       ) (builtins.filter (t: t ? packages) topics);
 
-      # Modules of one host: `extra` first, then its folder nix/<name>/ with
+      # Modules of one host: `extra` first, then its folder <name>/ with
       # default.nix (the system) and home.nix (Home Manager, on top of
-      # nix/shared/home.nix).
+      # shared/home.nix).
       host =
         name: extra:
         [
@@ -82,16 +82,16 @@
               backupFileExtension = "hm-backup";
               extraSpecialArgs = specialArgs;
               sharedModules = [
-                ./nix/shared/home.nix
+                ./shared/home.nix
               ]
               ++ part "home"
               ++ topicPackages;
-              users.${username} = import ./nix/${name}/home.nix;
+              users.${username} = import ./${name}/home.nix;
             };
           }
         ]
         ++ extra
-        ++ [ ./nix/${name} ];
+        ++ [ ./${name} ];
 
       # NixOS hosts also share the host name (the flake output name) and
       # the user account with zsh as its shell.
@@ -132,7 +132,7 @@
         }
       );
 
-      # Node 22 for projects pinned to it (nix/shared/node.nix has Node 24):
+      # Node 22 for projects pinned to it (shared/node.nix has Node 24):
       # `nix develop ~/cfg#node22` in the project folder. pnpm/yarn come
       # through corepack in the version the project's package.json names.
       devShells.x86_64-linux.node22 =

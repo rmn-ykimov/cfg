@@ -23,7 +23,7 @@ in
   security.pki.certificateFiles = [ extraCa ];
 
   # nixpkgs JDKs build their own cacerts from pkgs.cacert, so the JDK from
-  # nix/shared/java.nix gets the CA here.
+  # shared/java.nix gets the CA here.
   nixpkgs.overlays = [
     (_: prev: {
       ${jdk} = prev.${jdk}.override {
