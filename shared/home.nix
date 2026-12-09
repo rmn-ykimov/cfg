@@ -10,7 +10,6 @@
 {
   imports = [
     inputs.nix-index-database.homeModules.nix-index
-    ./programs/zsh.nix
     ./programs/starship.nix
     ./programs/broot.nix
     ./programs/zoxide.nix

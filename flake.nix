@@ -45,6 +45,7 @@
       # hosts), `darwin` (the Mac) and `home` (Home Manager on all hosts).
       topics = map import [
         ./shared/locale.nix
+        ./shared/programs/zsh.nix
         ./shared/editor.nix
         ./shared/java.nix
         ./shared/python.nix
@@ -95,7 +96,7 @@
         ++ [ ./${name} ];
 
       # NixOS hosts also share the host name (the flake output name) and
-      # the user account with zsh as its shell.
+      # the user account (its shell: shared/programs/zsh.nix).
       nixos =
         name: extra:
         nixpkgs.lib.nixosSystem {
@@ -103,21 +104,13 @@
           modules = host name (
             [
               home-manager.nixosModules.home-manager
-              (
-                { pkgs, ... }:
-                {
-                  networking.hostName = name;
-                  programs.zsh.enable = true;
-                  # zsh completion for system packages; zsh as a login shell
-                  environment.pathsToLink = [ "/share/zsh" ];
-                  environment.shells = [ pkgs.zsh ];
-                  users.users.${username} = {
-                    isNormalUser = true;
-                    extraGroups = [ "wheel" ];
-                    shell = pkgs.zsh;
-                  };
-                }
-              )
+              {
+                networking.hostName = name;
+                users.users.${username} = {
+                  isNormalUser = true;
+                  extraGroups = [ "wheel" ];
+                };
+              }
             ]
             ++ part "nixos"
             ++ extra
