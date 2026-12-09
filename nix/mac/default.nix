@@ -27,6 +27,12 @@
     };
     SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
     magicmouse.MouseButtonMode = "OneButton";
+    finder = {
+      AppleShowAllExtensions = true;
+      ShowPathbar = true;
+      # list view in new Finder windows
+      FXPreferredViewStyle = "Nlsv";
+    };
   };
 
   networking.applicationFirewall.enableStealthMode = true;
