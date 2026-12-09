@@ -181,6 +181,11 @@ return {
                             },
                         },
                         typescript = {
+                            -- memory cap of the TypeScript server in MB
+                            -- (VS Code default 3072); a project of 12k
+                            -- files needs about 4.2 GB and crashed at the
+                            -- default
+                            tsserver = { maxTsServerMemory = 8192 },
                             updateImportsOnFileMove = { enabled = "always" },
                             suggest = { completeFunctionCalls = true },
                             inlayHints = {
