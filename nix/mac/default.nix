@@ -31,6 +31,9 @@
 
   networking.applicationFirewall.enableStealthMode = true;
 
+  # No sound at power-on (NVRAM StartupMute).
+  system.startup.chime = false;
+
   # Verify the running firewall, not just the setter exit status.
   system.activationScripts.postActivation.text = ''
     if ! /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | /usr/bin/grep -Fx "Firewall stealth mode is on"; then
