@@ -16,6 +16,7 @@ nix/
     packages.nix     package list installed on every host
     locale.nix       language, date and clock settings for every host
     java.nix         JDK, Maven, Java tooling for Neovim
+    python.nix       Python, uv, ruff, pyright
     programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
@@ -39,7 +40,7 @@ flowchart LR
         home["home.nix<br/>Home Manager base"]
         packages["packages.nix"]
         programs["programs/"]
-        topics["topics: locale.nix, java.nix<br/>system and home parts"]
+        topics["topics: locale, java, python<br/>system and home parts"]
     end
 
     subgraph hosts["nix/&lt;host&gt;: what only this machine needs"]

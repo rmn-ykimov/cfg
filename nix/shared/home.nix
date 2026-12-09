@@ -41,12 +41,6 @@
     config.home.homeDirectory + "/cfg/.config/nvim"
   );
 
-  # ruff (Python formatter and linter): 79 columns as in PEP 8 for files
-  # outside a project; a project's own pyproject.toml or ruff.toml wins.
-  xdg.configFile."ruff/ruff.toml".text = ''
-    line-length = 79
-  '';
-
   programs = {
     fzf.enable = true;
     # Per-folder environments from .envrc and flakes

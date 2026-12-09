@@ -66,9 +66,7 @@ with pkgs;
   markdownlint-cli
 
   ### Python
-  python314
-  ruff
-  pyright
+  # (interpreter, uv, ruff and pyright: nix/shared/python.nix)
 
   ### Lua
   luajit
@@ -102,7 +100,6 @@ with pkgs;
 
   ## Development Tools
   tree-sitter
-  uv
   scons
   cmake
   gnumake

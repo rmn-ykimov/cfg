@@ -45,6 +45,7 @@
       topics = map import [
         ./nix/shared/locale.nix
         ./nix/shared/java.nix
+        ./nix/shared/python.nix
       ];
       part = kind: map (t: t.${kind} or { }) topics;
 
