@@ -45,13 +45,13 @@
       # hosts), `darwin` (the Mac) and `home` (Home Manager on all hosts).
       topics = map import [
         ./shared/locale.nix
-        ./shared/programs/zsh.nix
-        ./shared/programs/starship.nix
-        ./shared/programs/shell-tools.nix
-        ./shared/programs/zoxide.nix
-        ./shared/programs/broot.nix
-        ./shared/programs/git.nix
-        ./shared/programs/rex.nix
+        ./shared/zsh.nix
+        ./shared/starship.nix
+        ./shared/shell-tools.nix
+        ./shared/zoxide.nix
+        ./shared/broot.nix
+        ./shared/git.nix
+        ./shared/rex.nix
         ./shared/files.nix
         ./shared/system.nix
         ./shared/network.nix
@@ -107,7 +107,7 @@
         ++ [ ./${name} ];
 
       # NixOS hosts also share the host name (the flake output name) and
-      # the user account (its shell: shared/programs/zsh.nix).
+      # the user account (its shell: shared/zsh.nix).
       nixos =
         name: extra:
         nixpkgs.lib.nixosSystem {

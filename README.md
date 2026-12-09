@@ -30,9 +30,13 @@ shared/              the same on every host
   build.nix          gcc, make, cmake, scons, pkg-config
   databases.nix      PostgreSQL client; the server on the wsl host
   containers.nix     docker compose; the Docker daemon on the wsl host
-  programs/          topics for programs with settings: zsh, starship,
-                     shell-tools (fzf, direnv, nix-index, tldr), zoxide,
-                     broot, git, rex
+  zsh.nix            zsh: login shell on Linux, aliases, highlighting
+  starship.nix       the prompt
+  shell-tools.nix    fzf, direnv, nix-index, tldr
+  zoxide.nix         cd that remembers folders
+  broot.nix          folder tree navigator
+  git.nix            git with LFS
+  rex.nix            Rex terminal multiplexer; keep-awake agent on the Mac
 <host>/              one folder per host, named like the flake output
   default.nix        the system
   home.nix           Home Manager additions for this host
@@ -52,7 +56,8 @@ flowchart LR
     subgraph shared["shared/: the same on every host"]
         home["home.nix<br/>user name, home folder"]
         subgraph topics["topics: one file each, system and home parts"]
-            programs["programs/<br/>zsh, starship, git, rex, ..."]
+            shell["zsh.nix, starship.nix, shell-tools.nix"]
+            shell2["zoxide.nix, broot.nix, git.nix, rex.nix"]
             tools["files.nix, system.nix, network.nix"]
             tools2["security.nix, media.nix"]
             settings["locale.nix, nix.nix, editor.nix"]
