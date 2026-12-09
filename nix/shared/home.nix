@@ -31,9 +31,10 @@
     # GNU ls: "9 Dec 2026 10:37"
     TIME_STYLE = "+%-d %b %Y %H:%M";
   };
-  # git log and show: "9 Dec 2026 10:37" in local time.
+  # git with LFS; git log and show: "9 Dec 2026 10:37" in local time.
   programs.git = {
     enable = true;
+    lfs.enable = true;
     settings.log.date = "format-local:%-d %b %Y %H:%M";
   };
   # Tools installed outside Nix put their launchers here (Hermes CLI).
@@ -77,7 +78,6 @@
   '';
 
   programs = {
-    home-manager.enable = true;
     fzf.enable = true;
     # Per-folder environments from .envrc and flakes
     direnv.enable = true;

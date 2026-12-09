@@ -58,8 +58,7 @@ with pkgs;
   #vscode
 
   ## Version Control
-  git
-  git-lfs
+  # (git and git-lfs come from programs.git in nix/shared/home.nix)
 
   ## Languages and Compilers
   gcc
