@@ -22,6 +22,10 @@ with pkgs;
   wget
   inetutils
 
+  ## Encryption
+  # file encryption for backups (public-key and passphrase modes)
+  age
+
   # Shell and Terminal
   # (zsh, starship, zoxide and broot come from nix/shared/programs/)
 
