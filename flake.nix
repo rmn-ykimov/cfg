@@ -38,8 +38,15 @@
     let
       username = "roman";
       specialArgs = { inherit inputs self username; };
-      # Language, date and clock settings (nix/shared/locale.nix)
-      locale = import ./nix/shared/locale.nix;
+
+      # Topics kept in one file each, for every host. A topic file returns
+      # up to three modules: `nixos` (NixOS hosts), `darwin` (the Mac) and
+      # `home` (Home Manager on all hosts); `part` collects one kind.
+      topics = map import [
+        ./nix/shared/locale.nix
+        ./nix/shared/java.nix
+      ];
+      part = kind: map (t: t.${kind} or { }) topics;
 
       # Modules of one host: `extra` first, then its folder nix/<name>/ with
       # default.nix (the system) and home.nix (Home Manager, on top of
@@ -54,10 +61,7 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = specialArgs;
-              sharedModules = [
-                ./nix/shared/home.nix
-                locale.home
-              ];
+              sharedModules = [ ./nix/shared/home.nix ] ++ part "home";
               users.${username} = import ./nix/${name}/home.nix;
             };
           }
@@ -74,7 +78,6 @@
           modules = host name (
             [
               home-manager.nixosModules.home-manager
-              locale.nixos
               (
                 { pkgs, ... }:
                 {
@@ -91,6 +94,7 @@
                 }
               )
             ]
+            ++ part "nixos"
             ++ extra
           );
         };
@@ -131,11 +135,13 @@
       # darwin-rebuild switch --flake ~/cfg#mac
       darwinConfigurations.mac = nix-darwin.lib.darwinSystem {
         inherit specialArgs;
-        modules = host "mac" [
-          home-manager.darwinModules.home-manager
-          nix-homebrew.darwinModules.nix-homebrew
-          locale.darwin
-        ];
+        modules = host "mac" (
+          [
+            home-manager.darwinModules.home-manager
+            nix-homebrew.darwinModules.nix-homebrew
+          ]
+          ++ part "darwin"
+        );
       };
     };
 }

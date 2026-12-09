@@ -1,6 +1,5 @@
 {
   username,
-  pkgs,
   ...
 }:
 {
@@ -53,12 +52,6 @@
     enable = true;
     setSocketVariable = true;
   };
-
-  # JDK, Maven and Java tools come from shared/packages.nix. Selenium:
-  # WebDriverManager downloads chromedriver for this Chrome; it runs via
-  # nix-ld.
-  environment.systemPackages = [ pkgs.google-chrome ];
-  environment.variables.JAVA_HOME = "${pkgs.temurin-bin-25}";
 
   # Release of the first install (NixOS-WSL 2605.7.2); do not change.
   system.stateVersion = "26.05";

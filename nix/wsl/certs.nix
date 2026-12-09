@@ -1,5 +1,6 @@
 { config, ... }:
 let
+  inherit (import ../shared/java.nix) jdk;
   bundle = "/etc/ssl/certs/ca-certificates.crt";
 
   # Extra root CA, kept on the machine and not in this repo (root-owned, so
@@ -22,10 +23,10 @@ in
   security.pki.certificateFiles = [ extraCa ];
 
   # nixpkgs JDKs build their own cacerts from pkgs.cacert, so the JDK from
-  # shared/packages.nix gets the CA here.
+  # nix/shared/java.nix gets the CA here.
   nixpkgs.overlays = [
     (_: prev: {
-      temurin-bin-25 = prev.temurin-bin-25.override {
+      ${jdk} = prev.${jdk}.override {
         cacert = prev.cacert.override { extraCertificateFiles = [ extraCa ]; };
       };
     })
