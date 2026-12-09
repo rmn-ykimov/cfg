@@ -41,8 +41,6 @@ with pkgs;
   #gopass
 
   ffmpeg
-  postgresql
-  docker-compose
   # djvu2pdf was removed from nixpkgs (unmaintained); `ddjvu -format=pdf`
   # does the same
   djvulibre
@@ -59,9 +57,10 @@ with pkgs;
   ## Version Control
   # (git and git-lfs come from programs.git in nix/shared/home.nix)
 
-  ## Languages and build tools have a file of their own in nix/shared/:
-  ## java.nix, python.nix, node.nix, lua.nix, rust.nix, zig.nix, nix.nix,
-  ## csharp.nix, markdown.nix, build.nix
+  ## Languages, build tools, databases and containers have a file of
+  ## their own in nix/shared/: java.nix, python.nix, node.nix, lua.nix,
+  ## rust.nix, zig.nix, nix.nix, csharp.nix, markdown.nix, build.nix,
+  ## databases.nix, containers.nix
 
   ## Development Tools
   tree-sitter

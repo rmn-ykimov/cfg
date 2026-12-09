@@ -53,6 +53,8 @@
         ./nix/shared/csharp.nix
         ./nix/shared/markdown.nix
         ./nix/shared/build.nix
+        ./nix/shared/databases.nix
+        ./nix/shared/containers.nix
         ./nix/shared/nix.nix
       ];
       part = kind: map (t: t.${kind} or { }) topics;

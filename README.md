@@ -24,6 +24,8 @@ nix/
     csharp.nix       .NET SDK
     markdown.nix     markdownlint
     build.nix        gcc, make, cmake, scons, pkg-config
+    databases.nix    PostgreSQL client; the server on the wsl host
+    containers.nix   docker compose; the Docker daemon on the wsl host
     programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
@@ -31,7 +33,6 @@ nix/
   wsl/               NixOS-WSL
     certs.nix        extra root CA for system, Node, Python and the JDK
     nix-ld.nix       libraries for prebuilt Linux binaries
-    postgresql.nix
   desktop/           NixOS desktop (GNOME)
   mac/               macOS (nix-darwin + nix-homebrew)
 ```
@@ -52,6 +53,7 @@ flowchart LR
             langs2["lua.nix, rust.nix, zig.nix"]
             langs3["csharp.nix, markdown.nix"]
             build["build.nix"]
+            services["databases.nix, containers.nix"]
         end
     end
 

@@ -6,7 +6,6 @@
   imports = [
     ./certs.nix
     ./nix-ld.nix
-    ./postgresql.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -42,15 +41,6 @@
     host = "127.0.0.1";
     port = 11435;
     loadModels = [ "nomic-embed-text" ];
-  };
-
-  # Docker for projects that bring their stack up with docker compose and
-  # for Testcontainers. Rootless: the daemon runs as the user, so no
-  # `docker` group (that group is root-equivalent); DOCKER_HOST points at
-  # the user's socket. Host ports below 1024 cannot be bound this way.
-  virtualisation.docker.rootless = {
-    enable = true;
-    setSocketVariable = true;
   };
 
   # Release of the first install (NixOS-WSL 2605.7.2); do not change.
