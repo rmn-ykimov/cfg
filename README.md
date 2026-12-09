@@ -28,6 +28,40 @@ nix/
   mac/               macOS (nix-darwin + nix-homebrew)
 ```
 
+## How a host is put together
+
+```mermaid
+flowchart LR
+    flake["flake.nix<br/>inputs, one flake.lock"]
+
+    subgraph shared["nix/shared: the same on every host"]
+        nix["nix.nix<br/>Nix settings"]
+        home["home.nix<br/>Home Manager base"]
+        packages["packages.nix"]
+        programs["programs/"]
+        topics["topics: locale.nix, java.nix<br/>system and home parts"]
+    end
+
+    subgraph hosts["nix/&lt;host&gt;: what only this machine needs"]
+        wsl["wsl<br/>NixOS-WSL"]
+        desktop["desktop<br/>NixOS, GNOME"]
+        mac["mac<br/>nix-darwin, Homebrew"]
+    end
+
+    nvim[".config/nvim<br/>live folder in the repo"]
+
+    flake --> shared
+    home --> packages
+    home --> programs
+    home -. "link ~/.config/nvim" .-> nvim
+    shared --> wsl
+    shared --> desktop
+    shared --> mac
+    wsl --> owsl["nixosConfigurations.wsl"]
+    desktop --> odesktop["nixosConfigurations.desktop"]
+    mac --> omac["darwinConfigurations.mac"]
+```
+
 ## Apply
 
 ```shell
