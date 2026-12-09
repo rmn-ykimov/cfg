@@ -1,6 +1,10 @@
 # Helpers for working in the shell, on every host: the fuzzy finder,
-# per-folder environments, hints for commands that are not installed.
+# per-folder environments, hints for commands that are not installed,
+# short manuals.
 {
+  # tldr: a page of examples for a command (`tldr tar`)
+  packages = pkgs: [ pkgs.tldr ];
+
   home =
     { inputs, ... }:
     {

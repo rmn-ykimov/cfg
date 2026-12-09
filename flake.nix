@@ -52,6 +52,11 @@
         ./shared/programs/broot.nix
         ./shared/programs/git.nix
         ./shared/programs/rex.nix
+        ./shared/files.nix
+        ./shared/system.nix
+        ./shared/network.nix
+        ./shared/security.nix
+        ./shared/media.nix
         ./shared/editor.nix
         ./shared/java.nix
         ./shared/python.nix

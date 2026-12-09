@@ -2,6 +2,8 @@
 # hosts (zsh as the login shell) and `home` to Home Manager on all hosts
 # (aliases, suggestions, highlighting). The Mac logs in with the system
 # zsh.
+#
+# Parked: nushell as a second shell (pkgs.nushell in home.packages).
 {
   nixos =
     { pkgs, username, ... }:

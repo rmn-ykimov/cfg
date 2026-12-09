@@ -15,7 +15,6 @@
     else
       "/home/${username}"
   );
-  home.packages = import ./packages.nix { inherit pkgs; };
   # Tools installed outside Nix put their launchers here (Hermes CLI).
   home.sessionPath = [ "$HOME/.local/bin" ];
 }

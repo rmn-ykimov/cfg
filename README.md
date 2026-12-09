@@ -11,7 +11,11 @@ flake.lock           one lock for all hosts
 .config/nvim/        Neovim config (lazy.nvim, one file per plugin)
 shared/              the same on every host
   home.nix           Home Manager base: user name and home folder
-  packages.nix       packages on every host that belong to no topic below
+  files.nix          tree, fd, ripgrep, zip, unzip, rar
+  system.nix         htop, uutils core utilities
+  network.nix        curl, wget, inetutils
+  security.nix       age
+  media.nix          ffmpeg, ImageMagick, DjVu tools
   locale.nix         language, date and clock settings for every host
   editor.nix         Neovim, tree-sitter CLI, EDITOR, link to .config/nvim
   nix.nix            Nix settings; nixfmt and the nixd language server
@@ -27,8 +31,8 @@ shared/              the same on every host
   databases.nix      PostgreSQL client; the server on the wsl host
   containers.nix     docker compose; the Docker daemon on the wsl host
   programs/          topics for programs with settings: zsh, starship,
-                     shell-tools (fzf, direnv, nix-index), zoxide, broot,
-                     git, rex
+                     shell-tools (fzf, direnv, nix-index, tldr), zoxide,
+                     broot, git, rex
 <host>/              one folder per host, named like the flake output
   default.nix        the system
   home.nix           Home Manager additions for this host
@@ -47,9 +51,10 @@ flowchart LR
 
     subgraph shared["shared/: the same on every host"]
         home["home.nix<br/>user name, home folder"]
-        packages["packages.nix<br/>tools outside any topic"]
         subgraph topics["topics: one file each, system and home parts"]
             programs["programs/<br/>zsh, starship, git, rex, ..."]
+            tools["files.nix, system.nix, network.nix"]
+            tools2["security.nix, media.nix"]
             settings["locale.nix, nix.nix, editor.nix"]
             langs["java.nix, python.nix, node.nix"]
             langs2["lua.nix, rust.nix, zig.nix"]
@@ -68,7 +73,6 @@ flowchart LR
     nvim[".config/nvim<br/>live folder in the repo"]
 
     flake --> shared
-    home --> packages
     settings -. "link ~/.config/nvim" .-> nvim
     shared --> wsl
     shared --> desktop
