@@ -10,7 +10,7 @@ flake.nix            inputs and the three hosts: wsl, desktop, mac
 flake.lock           one lock for all hosts
 .config/nvim/        Neovim config (lazy.nvim, one file per plugin)
 shared/              the same on every host
-  home.nix           Home Manager base for every host
+  home.nix           Home Manager base: user name and home folder
   packages.nix       packages on every host that belong to no topic below
   locale.nix         language, date and clock settings for every host
   editor.nix         Neovim, tree-sitter CLI, EDITOR, link to .config/nvim
@@ -26,7 +26,9 @@ shared/              the same on every host
   build.nix          gcc, make, cmake, scons, pkg-config
   databases.nix      PostgreSQL client; the server on the wsl host
   containers.nix     docker compose; the Docker daemon on the wsl host
-  programs/          zsh, starship, broot, zoxide, rex
+  programs/          topics for programs with settings: zsh, starship,
+                     shell-tools (fzf, direnv, nix-index), zoxide, broot,
+                     git, rex
 <host>/              one folder per host, named like the flake output
   default.nix        the system
   home.nix           Home Manager additions for this host
@@ -44,10 +46,10 @@ flowchart LR
     flake["flake.nix<br/>inputs, one flake.lock"]
 
     subgraph shared["shared/: the same on every host"]
-        home["home.nix<br/>Home Manager base"]
+        home["home.nix<br/>user name, home folder"]
         packages["packages.nix<br/>tools outside any topic"]
-        programs["programs/"]
         subgraph topics["topics: one file each, system and home parts"]
+            programs["programs/<br/>zsh, starship, git, rex, ..."]
             settings["locale.nix, nix.nix, editor.nix"]
             langs["java.nix, python.nix, node.nix"]
             langs2["lua.nix, rust.nix, zig.nix"]
@@ -67,7 +69,6 @@ flowchart LR
 
     flake --> shared
     home --> packages
-    home --> programs
     settings -. "link ~/.config/nvim" .-> nvim
     shared --> wsl
     shared --> desktop

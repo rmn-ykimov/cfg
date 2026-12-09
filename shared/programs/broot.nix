@@ -1,5 +1,6 @@
+# broot, the folder tree navigator (`br`), on every host.
 {
-  programs.broot = {
+  home.programs.broot = {
     enable = true;
     enableZshIntegration = true;
   };

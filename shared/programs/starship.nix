@@ -1,8 +1,9 @@
 # Base look comes from the pastel-powerline preset shipped with starship
 # (https://starship.rs/presets/pastel-powerline). Only our own changes live
-# here; Home Manager merges them on top of the preset.
+# here; Home Manager merges them on top of the preset. flake.nix adds
+# `home` to Home Manager on all hosts.
 {
-  programs.starship = {
+  home.programs.starship = {
     enable = true;
     presets = [ "pastel-powerline" ];
 
