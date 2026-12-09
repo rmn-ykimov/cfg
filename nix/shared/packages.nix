@@ -77,15 +77,8 @@ with pkgs;
   ### Zig
   zig
 
-  ### NodeJS
-  nodejs_24
-
-  ### TypeScript and JavaScript
-  vtsls # language server; uses the project's own TypeScript when present
-  vscode-langservers-extracted # ESLint language server
-  # Formatter for code outside projects that pin their own (a project's
-  # node_modules/.bin/prettier and its config win, see conform.lua)
-  prettier
+  ### NodeJS, TypeScript and JavaScript
+  # (Node, language servers and prettier: nix/shared/node.nix)
 
   ### Java
   # (JDK, Maven, language servers and formatter: nix/shared/java.nix)

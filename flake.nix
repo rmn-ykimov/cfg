@@ -46,6 +46,7 @@
         ./nix/shared/locale.nix
         ./nix/shared/java.nix
         ./nix/shared/python.nix
+        ./nix/shared/node.nix
       ];
       part = kind: map (t: t.${kind} or { }) topics;
 
@@ -109,7 +110,7 @@
         }
       );
 
-      # Node 22 for projects pinned to it (the shared list has Node 24):
+      # Node 22 for projects pinned to it (nix/shared/node.nix has Node 24):
       # `nix develop ~/cfg#node22` in the project folder. pnpm/yarn come
       # through corepack in the version the project's package.json names.
       devShells.x86_64-linux.node22 =

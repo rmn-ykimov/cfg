@@ -17,6 +17,7 @@ nix/
     locale.nix       language, date and clock settings for every host
     java.nix         JDK, Maven, Java tooling for Neovim
     python.nix       Python, uv, ruff, pyright
+    node.nix         Node, TypeScript and ESLint servers, prettier
     programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
@@ -40,7 +41,7 @@ flowchart LR
         home["home.nix<br/>Home Manager base"]
         packages["packages.nix"]
         programs["programs/"]
-        topics["topics: locale, java, python<br/>system and home parts"]
+        topics["topics: locale, java, python, node<br/>system and home parts"]
     end
 
     subgraph hosts["nix/&lt;host&gt;: what only this machine needs"]
@@ -87,7 +88,7 @@ then switch each host. `nix fmt` formats every `.nix` file.
 ## Node 22 shell
 
 `nix develop ~/cfg#node22` in a project folder gives Node 22 with pnpm and
-yarn through corepack (Linux hosts); the shared package list has Node 24.
+yarn through corepack (Linux hosts); every host has Node 24 by default.
 
 ## Neovim
 
