@@ -14,7 +14,9 @@ nix/
     nix.nix          Nix settings for every host
     home.nix         Home Manager base for every host
     packages.nix     package list installed on every host
-    programs/        zsh, starship, broot, zoxide
+    locale.nix       language, date and clock settings for every host
+    java.nix         JDK, Maven, Java tooling for Neovim
+    programs/        zsh, starship, broot, zoxide, rex
   <host>/            one folder per host, named like the flake output
     default.nix      the system
     home.nix         Home Manager additions for this host
@@ -46,6 +48,11 @@ without it the build stops with a message saying so.
 
 `nix flake update` in `~/cfg` moves every host to the same new versions;
 then switch each host. `nix fmt` formats every `.nix` file.
+
+## Node 22 shell
+
+`nix develop ~/cfg#node22` in a project folder gives Node 22 with pnpm and
+yarn through corepack (Linux hosts); the shared package list has Node 24.
 
 ## Neovim
 

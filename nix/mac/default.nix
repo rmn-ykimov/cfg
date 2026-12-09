@@ -48,7 +48,8 @@
 
   # Verify the running firewall, not just the setter exit status.
   system.activationScripts.postActivation.text = ''
-    if ! /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | /usr/bin/grep -Fx "Firewall stealth mode is on"; then
+    if ! /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode |
+      /usr/bin/grep -Fx "Firewall stealth mode is on"; then
       echo "warning: firewall stealth mode did not report on" >&2
     fi
   '';

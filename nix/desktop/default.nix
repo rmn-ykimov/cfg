@@ -11,7 +11,7 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Podgorica";
 
-  # GNOME on X11, US keyboard
+  # GNOME (Wayland session), US keyboard
   services.xserver.enable = true;
   services.xserver.xkb.layout = "us";
   services.displayManager.gdm.enable = true;

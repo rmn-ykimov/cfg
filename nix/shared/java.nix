@@ -4,12 +4,10 @@
 # The extra root CA for this JDK is added in nix/wsl/certs.nix, which
 # reads `jdk` from here.
 let
-  # JDK for projects, Maven and JAVA_HOME (projects keep their own
-  # release level in pom.xml).
+  # The one JDK: projects, Maven and JAVA_HOME (projects keep their own
+  # release level in pom.xml), and the language server and
+  # google-java-format run on it too.
   jdk = "temurin-bin-25";
-  # JDK the language server and google-java-format run on (one JDK for
-  # both instead of a separate ~0.9 GB JDK 21).
-  toolsJdk = "jdk25";
   # Test extension for nvim-jdtls; must match the jdtls version: its
   # plugin pins the ASM bundle jdtls ships (0.45.0 in nixpkgs wants ASM
   # 9.9 and does not load in jdtls 1.63, which has ASM 9.10). Recheck
@@ -43,9 +41,9 @@ in
       home.packages = [
         pkgs.${jdk}
         (pkgs.maven.override { jdk_headless = pkgs.${jdk}; })
-        pkgs.jdt-language-server
+        (pkgs.jdt-language-server.override { jdk25 = pkgs.${jdk}; })
         pkgs.lemminx # XML language server (pom.xml, testng.xml)
-        (pkgs.google-java-format.override { jre = pkgs.${toolsJdk}; })
+        (pkgs.google-java-format.override { jre = pkgs.${jdk}; })
       ];
 
       # Java debug and test extensions and the Lombok agent for
