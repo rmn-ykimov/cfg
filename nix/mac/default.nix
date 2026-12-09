@@ -33,6 +33,20 @@
       # list view in new Finder windows
       FXPreferredViewStyle = "Nlsv";
     };
+    # 24-hour clock everywhere, menu bar included.
+    NSGlobalDomain.AppleICUForce24HourTime = true;
+    menuExtraClock.Show24Hour = true;
+    # Short and medium dates as "9 Dec 2026" in Finder and apps.
+    CustomUserPreferences.NSGlobalDomain.AppleICUDateFormatStrings = {
+      "1" = "d MMM y";
+      "2" = "d MMM y";
+    };
+  };
+
+  # Touch ID for sudo; reattach makes it work inside tmux and Rex.
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
   };
 
   networking.applicationFirewall.enableStealthMode = true;

@@ -22,6 +22,8 @@
   };
 
   time.timeZone = "Europe/Budapest";
+  # Dates as "9 Dec 2026", 24-hour clock; the rest stays en_US.
+  i18n.extraLocaleSettings.LC_TIME = "en_GB.UTF-8";
 
   # Keeps user services (Hermes gateway, gbrain autopilot, Hindsight
   # backup) running without an open WSL window.
